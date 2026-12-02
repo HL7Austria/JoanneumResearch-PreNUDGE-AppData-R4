@@ -1,0 +1,33 @@
+map "https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/BdsstQuestionnaireResponseToObservation" = "BdsstQuestionnaireResponseToObservation"
+
+/// url = "https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/BdsstQuestionnaireResponseToObservation"
+/// name = "BdsstQuestionnaireResponseToObservation"
+/// title = "BDSST QuestionnaireResponse to score Observation"
+/// status = "active"
+
+uses "http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse" alias QR as source
+uses "http://hl7.org/fhir/StructureDefinition/Observation" alias Obs as target
+
+imports "https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/QuestionnaireResponseToObservationBase"
+
+group BdsstQuestionnaireResponseToObservation(source src : QR, target tgt : Obs) {
+  src then SetObservationBase(src, tgt) "Base";
+  src -> tgt.meta as meta,
+    meta.profile = 'https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-bdsst-score-observation' "SetProfile";
+  src -> tgt.code = cc('https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/at-prenudge-bdsst-codes', 'bdsst-total-score', 'BDSST total score') "SetCode";
+  src.authored as authored -> tgt.effectiveDateTime = create('dateTime') as dt,
+    dt.value = authored "SetEffective";
+
+  // The questionnaire calculates the total from its ten required answers.
+  src.item as groupItem where linkId = 'bdsst' then {
+    groupItem.item as scoreItem where linkId = 'bdsst-total-score' then {
+      scoreItem.answer as answer then {
+        answer.valueInteger as score then {
+          score.value as number -> tgt.value = create('Quantity') as qty,
+            qty.value = number, qty.unit = 'score',
+            qty.system = 'http://unitsofmeasure.org', qty.code = '{score}' "SetQuantity";
+        } "ExtractValue";
+      } "ProcessAnswer";
+    } "FindTotal";
+  } "FindBdsst";
+}
