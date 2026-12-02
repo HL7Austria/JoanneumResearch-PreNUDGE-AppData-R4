@@ -1,7 +1,7 @@
 ValueSet: AtPrenudgeValueSetNutritionConsumptionFrequency
 Id: prenudge-nutrition-consumption-frequency-vs
 Title: "AT PreNUDGE Nutrition Consumption Frequency"
-Description: "Frequency options for fruit and vegetable consumption items DH1 and DH3 in the PreNUDGE minimal-set questionnaire, including the shared answers for unknown and not stated."
+Description: "Frequency options from ATHIS 2025 items DH1 and DH3 for fruit and vegetable consumption, including the shared answers for unknown and not stated."
 * ^url = "https://fhir.hl7.at/prenudge/appdata/r4/ValueSet/prenudge-nutrition-consumption-frequency-vs"
 * ^status = #active
 * ^experimental = false

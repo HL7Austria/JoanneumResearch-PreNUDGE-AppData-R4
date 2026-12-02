@@ -2,7 +2,7 @@ Profile: AtPrenudgeObservationNutritionVegetablePortions
 Parent: AtPrenudgeObservation
 Id: at-prenudge-nutrition-vegetableportions-observation
 Title: "AT PreNUDGE Observation Nutrition Vegetable Portions"
-Description: "Records self-reported daily portions of vegetables or salad from item DH4 of the PreNUDGE minimal-set questionnaire informed by the Austrian dietary guidelines. Applicable only for respondents who eat vegetables daily (DH3 = 'Täglich oder mehrmals täglich'). Observation code: LOINC 80459-1 'Vegetable servings 24 hour Estimated'."
+Description: "Records self-reported daily portions of vegetables or salad from item DH4 of the PreNUDGE minimal-set questionnaire, based on ATHIS 2025. Applicable only for respondents who eat vegetables daily (DH3 = 'Täglich oder mehrmals täglich'). Observation code: LOINC 80459-1 'Vegetable servings 24 hour Estimated'."
 
 * code = http://loinc.org#80459-1 "Vegetable servings 24 hour Estimated"
 * value[x] 0..1

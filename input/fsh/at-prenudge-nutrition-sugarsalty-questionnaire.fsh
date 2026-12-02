@@ -10,7 +10,7 @@ Usage: #definition
 * status = #active
 * experimental = false
 * subjectType = #Patient
-* description = "PreNUDGE minimal-set questionnaire informed by the Austrian dietary guidelines for fatty, sugary, and salty foods and energy-dense drinks. The question records self-reported consumption frequency in a typical week. It reuses the existing DH6 item identifier and frequency codes."
+* description = "PreNUDGE minimal-set questionnaire on the consumption frequency of fatty, sugary, and salty foods and energy-dense drinks in a typical week. The question groups foods and drinks in line with the Austrian dietary guidelines. The question reuses the frequency categories and soft-drink guidance from ATHIS 2025 item DH6."
 
 * item[+]
   * linkId = "DH6"

@@ -2,7 +2,7 @@ Profile: AtPrenudgeObservationNutritionFruitPortions
 Parent: AtPrenudgeObservation
 Id: at-prenudge-nutrition-fruitportions-observation
 Title: "AT PreNUDGE Observation Nutrition Fruit Portions"
-Description: "Records self-reported daily portions of fruit from item DH2 of the PreNUDGE minimal-set questionnaire informed by the Austrian dietary guidelines. Applicable only for respondents who eat fruit daily (DH1 = 'Täglich oder mehrmals täglich'). Observation code: LOINC 80457-5 'Fruit servings 24 hour Estimated'."
+Description: "Records self-reported daily portions of fruit from item DH2 of the PreNUDGE minimal-set questionnaire, based on ATHIS 2025. Applicable only for respondents who eat fruit daily (DH1 = 'Täglich oder mehrmals täglich'). Observation code: LOINC 80457-5 'Fruit servings 24 hour Estimated'."
 
 * code = http://loinc.org#80457-5 "Fruit servings 24 hour Estimated"
 * value[x] 0..1
