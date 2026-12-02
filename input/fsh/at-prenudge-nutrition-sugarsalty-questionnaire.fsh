@@ -10,7 +10,7 @@ Usage: #definition
 * status = #active
 * experimental = false
 * subjectType = #Patient
-* description = "PreNUDGE minimal-set adaptation of ATHIS 2025 item DH6. The original item covers sugar-sweetened soft drinks. The adaptation also covers fatty, sugary, and salty foods and records a self-reported consumption frequency category for a typical week."
+* description = "PreNUDGE minimal-set questionnaire informed by the Austrian dietary guidelines for fatty, sugary, and salty foods and energy-dense drinks. The question records self-reported consumption frequency in a typical week. It reuses the existing DH6 item identifier and frequency codes."
 
 * item[+]
   * linkId = "DH6"

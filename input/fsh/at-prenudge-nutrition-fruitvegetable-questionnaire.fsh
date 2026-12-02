@@ -10,7 +10,7 @@ Usage: #definition
 * status = #active
 * experimental = false
 * subjectType = #Patient
-* description = "Questionnaire based on ATHIS 2025 questions DH1–DH4 (STATISTIK AUSTRIA) to self-report daily portions of fruit and vegetables. DH2 is only enabled when DH1 = 'Täglich oder mehrmals täglich'; DH4 is only enabled when DH3 = 'Täglich oder mehrmals täglich'."
+* description = "PreNUDGE minimal-set questionnaire for self-reported daily portions of fruit and vegetables, informed by the Austrian dietary guidelines. It retains the existing DH1–DH4 items and answer codes. DH2 is only enabled when DH1 = 'Täglich oder mehrmals täglich'; DH4 is only enabled when DH3 = 'Täglich oder mehrmals täglich'."
 
 * item[+]
   * linkId = "DH1"
