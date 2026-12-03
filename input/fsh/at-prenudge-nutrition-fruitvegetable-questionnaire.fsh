@@ -10,7 +10,7 @@ Usage: #definition
 * status = #active
 * experimental = false
 * subjectType = #Patient
-* description = "PreNUDGE minimal-set questionnaire based on ATHIS 2025 items DH1–DH4 (Statistics Austria). It asks about fruit and vegetable consumption frequency and daily portions, using the ATHIS portion definition and examples. DH2 is only enabled when DH1 = 'Täglich oder mehrmals täglich'; DH4 is only enabled when DH3 = 'Täglich oder mehrmals täglich'."
+* description = "PreNUDGE minimal-set questionnaire adapted from ATHIS 2025 items DH1–DH4 (Statistics Austria). It asks how often respondents consume fruit and vegetables. DH2 and DH4 ask about portions on a typical day whenever the corresponding food is consumed at least occasionally. The portion definitions and examples are based on ATHIS."
 
 * item[+]
   * linkId = "DH1"
@@ -40,6 +40,19 @@ Usage: #definition
     * question = "DH1"
     * operator = #=
     * answerCoding = $athis#diet-daily-or-more
+  * enableWhen[+]
+    * question = "DH1"
+    * operator = #=
+    * answerCoding = $athis#diet-4-6-per-week
+  * enableWhen[+]
+    * question = "DH1"
+    * operator = #=
+    * answerCoding = $athis#diet-1-3-per-week
+  * enableWhen[+]
+    * question = "DH1"
+    * operator = #=
+    * answerCoding = $athis#diet-less-than-once-per-week
+  * enableBehavior = #any
   * extension[+]
     * url = "http://hl7.org/fhir/StructureDefinition/minValue"
     * valueInteger = 1
@@ -79,6 +92,19 @@ Usage: #definition
     * question = "DH3"
     * operator = #=
     * answerCoding = $athis#diet-daily-or-more
+  * enableWhen[+]
+    * question = "DH3"
+    * operator = #=
+    * answerCoding = $athis#diet-4-6-per-week
+  * enableWhen[+]
+    * question = "DH3"
+    * operator = #=
+    * answerCoding = $athis#diet-1-3-per-week
+  * enableWhen[+]
+    * question = "DH3"
+    * operator = #=
+    * answerCoding = $athis#diet-less-than-once-per-week
+  * enableBehavior = #any
   * extension[+]
     * url = "http://hl7.org/fhir/StructureDefinition/minValue"
     * valueInteger = 1
