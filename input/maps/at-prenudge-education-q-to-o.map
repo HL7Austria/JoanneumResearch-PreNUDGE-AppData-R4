@@ -25,21 +25,21 @@ group EducationQuestionnaireResponseToObservation(source src : QR, target tgt : 
 
   src.item as educationItem where educationItem.linkId = 'highest-completed-education' then {
   educationItem.answer as answer where answer.valueCoding.code = 'isced-1' ->
-    tgt.valueCodeableConcept = cc('https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level', 'isced-1', 'ISCED 1: Volksschule') "mapIsced1";
+    tgt.valueCodeableConcept = cc('https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level', 'isced-1', 'ISCED 1: Volksschule, Sonderschule') "mapIsced1";
 
   educationItem.answer as answer where answer.valueCoding.code = 'isced-2' ->
-    tgt.valueCodeableConcept = cc('https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level', 'isced-2', 'ISCED 2: Hauptschule, Mittelschule, AHS-Unterstufe, Polytechnische Schule') "mapIsced2";
+    tgt.valueCodeableConcept = cc('https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level', 'isced-2', 'ISCED 2: Hauptschule, Neue Mittelschule, AHS-Unterstufe') "mapIsced2";
 
   educationItem.answer as answer where answer.valueCoding.code = 'isced-3' ->
-    tgt.valueCodeableConcept = cc('https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level', 'isced-3', 'ISCED 3: Lehre, BMS (z. B. HASCH, Fachschulen), AHS-Oberstufe') "mapIsced3";
+    tgt.valueCodeableConcept = cc('https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level', 'isced-3', 'ISCED 3: AHS-Oberstufe (mit Matura), Polytechnische Schulen, Lehre ohne Matura, berufsbildende Pflichtschulen, berufs- und lehrerbildende mittlere Schulen, sonstige berufsbildende Schulen, Schulen für den medizinisch-technischen Fachdienst') "mapIsced3";
 
   educationItem.answer as answer where answer.valueCoding.code = 'isced-4' ->
-    tgt.valueCodeableConcept = cc('https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level', 'isced-4', 'ISCED 4: Berufsreifeprüfung, Gesundheits- und Krankenpflegeschule') "mapIsced4";
+    tgt.valueCodeableConcept = cc('https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level', 'isced-4', 'ISCED 4: Berufsreifeprüfung (Lehre mit Matura), Gesundheits- und Krankenpflegeschule, mittlere und höhere Speziallehrgänge') "mapIsced4";
 
   educationItem.answer as answer where answer.valueCoding.code = 'isced-5' ->
-    tgt.valueCodeableConcept = cc('https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level', 'isced-5', 'ISCED 5: BHS-Abschluss (HAK, HLW, HTL), Kolleg, Meisterprüfung') "mapIsced5";
+    tgt.valueCodeableConcept = cc('https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level', 'isced-5', 'ISCED 5: BHS-Abschluss (HAK, HLW, HTL), Meister-, Werkmeister und Bauhandwerkerschule, Aufbaulehrgänge, Kollegs, berufsbildende Akademie, Universitäter Lehrgang (unter 2 Jahren)') "mapIsced5";
 
   educationItem.answer as answer where answer.valueCoding.code = 'isced-6-8' ->
-    tgt.valueCodeableConcept = cc('https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level', 'isced-6-8', 'ISCED 6–8: Hochschulabschlüsse (Bachelor, Master, Diplomstudium, Doktorat)') "mapIsced6To8";
+    tgt.valueCodeableConcept = cc('https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level', 'isced-6-8', 'ISCED 6–8: Bachelor-, Master-, Diplom- und Doktoratstudium') "mapIsced6To8";
   } "mapEducationItem";
 }

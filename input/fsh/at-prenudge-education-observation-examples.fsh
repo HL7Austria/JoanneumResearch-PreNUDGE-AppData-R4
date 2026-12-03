@@ -15,7 +15,7 @@ Description: "Example of a highest completed education observation mapped from t
 * effectiveDateTime = "2026-03-20T09:00:00Z"
 * issued = "2026-03-20T09:00:00Z"
 * method = http://snomed.info/sct#87982008 "Manual"
-* valueCodeableConcept = $isced#isced-6-8 "ISCED 6–8: Hochschulabschlüsse (Bachelor, Master, Diplomstudium, Doktorat)"
+* valueCodeableConcept = $isced#isced-6-8 "ISCED 6–8: Bachelor-, Master-, Diplom- und Doktoratstudium"
 * note[+].text = "Bachelorabschluss an einer Fachhochschule."
 * derivedFrom = Reference(QuestionnaireResponse/education-response-bachelor-example)
 
@@ -35,5 +35,5 @@ Description: "Example of a highest completed education observation mapped from t
 * effectiveDateTime = "2026-03-21T10:30:00Z"
 * issued = "2026-03-21T10:30:00Z"
 * method = http://snomed.info/sct#87982008 "Manual"
-* valueCodeableConcept = $isced#isced-3 "ISCED 3: Lehre, BMS (z. B. HASCH, Fachschulen), AHS-Oberstufe"
+* valueCodeableConcept = $isced#isced-3 "ISCED 3: AHS-Oberstufe (mit Matura), Polytechnische Schulen, Lehre ohne Matura, berufsbildende Pflichtschulen, berufs- und lehrerbildende mittlere Schulen, sonstige berufsbildende Schulen, Schulen für den medizinisch-technischen Fachdienst"
 * derivedFrom = Reference(QuestionnaireResponse/education-response-upper-secondary-example)

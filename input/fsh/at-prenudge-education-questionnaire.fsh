@@ -18,12 +18,12 @@ Usage: #definition
   * text = "Was ist Ihre höchste erfolgreich abgeschlossene Ausbildung / Ihr höchster Schul- bzw. Berufsbildungsabschluss?"
   * type = #choice
   * required = true
-  * answerOption[+].valueCoding = $isced#isced-1 "ISCED 1: Volksschule"
-  * answerOption[+].valueCoding = $isced#isced-2 "ISCED 2: Hauptschule, Mittelschule, AHS-Unterstufe, Polytechnische Schule"
-  * answerOption[+].valueCoding = $isced#isced-3 "ISCED 3: Lehre, BMS (z. B. HASCH, Fachschulen), AHS-Oberstufe"
-  * answerOption[+].valueCoding = $isced#isced-4 "ISCED 4: Berufsreifeprüfung, Gesundheits- und Krankenpflegeschule"
-  * answerOption[+].valueCoding = $isced#isced-5 "ISCED 5: BHS-Abschluss (HAK, HLW, HTL), Kolleg, Meisterprüfung"
-  * answerOption[+].valueCoding = $isced#isced-6-8 "ISCED 6–8: Hochschulabschlüsse (Bachelor, Master, Diplomstudium, Doktorat)"
+  * answerOption[+].valueCoding = $isced#isced-1 "ISCED 1: Volksschule, Sonderschule"
+  * answerOption[+].valueCoding = $isced#isced-2 "ISCED 2: Hauptschule, Neue Mittelschule, AHS-Unterstufe"
+  * answerOption[+].valueCoding = $isced#isced-3 "ISCED 3: AHS-Oberstufe (mit Matura), Polytechnische Schulen, Lehre ohne Matura, berufsbildende Pflichtschulen, berufs- und lehrerbildende mittlere Schulen, sonstige berufsbildende Schulen, Schulen für den medizinisch-technischen Fachdienst"
+  * answerOption[+].valueCoding = $isced#isced-4 "ISCED 4: Berufsreifeprüfung (Lehre mit Matura), Gesundheits- und Krankenpflegeschule, mittlere und höhere Speziallehrgänge"
+  * answerOption[+].valueCoding = $isced#isced-5 "ISCED 5: BHS-Abschluss (HAK, HLW, HTL), Meister-, Werkmeister und Bauhandwerkerschule, Aufbaulehrgänge, Kollegs, berufsbildende Akademie, Universitäter Lehrgang (unter 2 Jahren)"
+  * answerOption[+].valueCoding = $isced#isced-6-8 "ISCED 6–8: Bachelor-, Master-, Diplom- und Doktoratstudium"
   * item[+]
     * linkId = "comment"
     * text = "Haben Sie zu Ihrer Antwort noch einen Kommentar oder etwas hinzuzufügen?"

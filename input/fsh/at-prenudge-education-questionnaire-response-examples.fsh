@@ -17,7 +17,7 @@ Description: "Example of a highest completed education questionnaire response us
   * linkId = "highest-completed-education"
   * text = "Was ist Ihre höchste erfolgreich abgeschlossene Ausbildung / Ihr höchster Schul- bzw. Berufsbildungsabschluss?"
   * answer[0]
-    * valueCoding = $isced#isced-6-8 "ISCED 6–8: Hochschulabschlüsse (Bachelor, Master, Diplomstudium, Doktorat)"
+    * valueCoding = $isced#isced-6-8 "ISCED 6–8: Bachelor-, Master-, Diplom- und Doktoratstudium"
     * item[+]
       * linkId = "comment"
       * answer[0].valueString = "Bachelorabschluss an einer Fachhochschule."
@@ -39,4 +39,4 @@ Description: "Example of a highest completed education questionnaire response fo
 * item[0]
   * linkId = "highest-completed-education"
   * text = "Was ist Ihre höchste erfolgreich abgeschlossene Ausbildung / Ihr höchster Schul- bzw. Berufsbildungsabschluss?"
-  * answer[0].valueCoding = $isced#isced-3 "ISCED 3: Lehre, BMS (z. B. HASCH, Fachschulen), AHS-Oberstufe"
+  * answer[0].valueCoding = $isced#isced-3 "ISCED 3: AHS-Oberstufe (mit Matura), Polytechnische Schulen, Lehre ohne Matura, berufsbildende Pflichtschulen, berufs- und lehrerbildende mittlere Schulen, sonstige berufsbildende Schulen, Schulen für den medizinisch-technischen Fachdienst"
