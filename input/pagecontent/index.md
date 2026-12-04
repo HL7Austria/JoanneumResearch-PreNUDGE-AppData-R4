@@ -26,7 +26,7 @@ We focus on narrow standardization of the following **PreNUDGE measurements**:
 - **Workability** 
   - Work-related Sense of Coherence (Work-SoC) - [**questionnaire**](Questionnaire-WorkSocQuestionnaire.html) with a calculated score as an [**observation**](StructureDefinition-at-prenudge-work-soc-score-observation.html)
   - Work Ability Index (WAI) - [**questionnaire**](Questionnaire-WorkAbilityIndexQuestionnaire.html) only
-- Anthropometry: **Body Mass Index** (BMI) in kg/m² (from a [**questionnaire**](Questionnaire-BmiQuestionnaire.html) and from an [**observation**](StructureDefinition-at-prenudge-bmi-observation.html))
+- Anthropometry: **Body Mass Index** (BMI) in kg/m² (calculated by a StructureMap from height and weight in the [**questionnaire**](Questionnaire-BmiQuestionnaire.html) and recorded as an [**observation**](StructureDefinition-at-prenudge-bmi-observation.html))
 - Psychosocial Factors: 
   - **Self-reported emotional burden** (PHQ-2; „Whooley Questions”) (from a [**questionnaire**](Questionnaire-WhooleyQuestionnaire.html), result mapped to an [**observation**](StructureDefinition-at-prenudge-whooley-observation.html))
   - **Self-reported stress** (PSS-4 / PSS-10) - perceived stress over the past month/four weeks

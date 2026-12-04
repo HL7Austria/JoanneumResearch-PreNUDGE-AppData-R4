@@ -10,22 +10,42 @@ uses "http://hl7.org/fhir/StructureDefinition/Bundle" alias Bundle as target
 uses "http://hl7.org/fhir/StructureDefinition/Observation" alias Obs as target
 
 group BmiQuestionnaireResponseToObservations(source src : QR, target tgt : Bundle) {
-src -> tgt.type = 'collection' "SetBundleType";
+  src -> tgt.type = 'collection' "SetBundleType";
 
-src -> tgt.entry as heightEntry,
-heightEntry.resource = create('Observation') as heightObs then {
-  src then MapBodyHeightObservation(src, heightObs) "MapBodyHeightObservation";
-} "CreateBodyHeightEntry";
+  src.item as bmiGroup where (bmiGroup.linkId = 'bmi') then {
+    bmiGroup.item as heightItem where (heightItem.linkId = 'height-cm' and
+      heightItem.answer.value.ofType(decimal).toDecimal() >= 50 and
+      heightItem.answer.value.ofType(decimal).toDecimal() <= 250) -> tgt.entry as heightEntry,
+      heightEntry.resource = create('Observation') as heightObs then {
+        src then MapBodyHeightObservation(src, heightObs) "MapBodyHeightObservation";
+      } "CreateBodyHeightEntry";
 
-src -> tgt.entry as weightEntry,
-weightEntry.resource = create('Observation') as weightObs then {
-  src then MapBodyWeightObservation(src, weightObs) "MapBodyWeightObservation";
-} "CreateBodyWeightEntry";
+    bmiGroup.item as weightItem where (weightItem.linkId = 'weight-kg' and
+      weightItem.answer.value.ofType(decimal).toDecimal() >= 20 and
+      weightItem.answer.value.ofType(decimal).toDecimal() <= 300) -> tgt.entry as weightEntry,
+      weightEntry.resource = create('Observation') as weightObs then {
+        src then MapBodyWeightObservation(src, weightObs) "MapBodyWeightObservation";
+        bmiGroup.item as heightItem where (heightItem.linkId = 'height-cm' and
+          heightItem.answer.value.ofType(decimal).toDecimal() >= 50 and
+          heightItem.answer.value.ofType(decimal).toDecimal() <= 250)
+          then CalculateBodyMassIndex(src, heightItem, weightItem, tgt) "CalculateForValidAnswers";
+      } "CreateBodyWeightEntry";
+  } "ProcessBmiGroup";
+}
 
-src -> tgt.entry as bmiEntry,
-bmiEntry.resource = create('Observation') as bmiObs then {
-  src then MapBodyMassIndexObservation(src, bmiObs) "MapBodyMassIndexObservation";
-} "CreateBmiEntry";
+group CalculateBodyMassIndex(source src : QR, source heightItem, source weightItem, target tgt : Bundle) {
+  // 10000 converts the squared height from cm² to m² in the denominator.
+  src -> ((%weightItem.answer.value.toDecimal() * 10000) /
+    (%heightItem.answer.value.toDecimal() * %heightItem.answer.value.toDecimal())) as bmi then {
+      src where (%bmi >= 5 and %bmi <= 100) -> tgt.entry as bmiEntry,
+      bmiEntry.resource = create('Observation') as bmiObs,
+      bmiObs.value = create('Quantity') as qty,
+      qty.value = (%bmi),
+      qty.unit = 'kg/m2',
+      qty.system = 'http://unitsofmeasure.org',
+      qty.code = 'kg/m2'
+        then MapBodyMassIndexObservation(src, bmiObs) "CreateBmiEntry";
+    } "CalculateBmi";
 }
 
 group SetCommonObservationFields(source src : QR, target tgt : Obs) {
@@ -118,18 +138,4 @@ group MapBodyMassIndexObservation(source src : QR, target tgt : Obs) {
     identifier.system as system -> targetIdentifier.system = system "SetIdentifierSystem";
     identifier.value as value -> targetIdentifier.value = append(value, '-bmi') "SetIdentifierValue";
   } "SetIdentifier";
-
-  src.item as bmiGroup where bmiGroup.linkId = 'bmi' then {
-    bmiGroup.item as bmiItem where bmiItem.linkId = 'bmi-kg-m2' then {
-      bmiItem.answer as answer then {
-        answer.value as val then {
-          val.value as numVal -> tgt.value = create('Quantity') as qty,
-          qty.value = numVal,
-          qty.unit = 'kg/m2',
-          qty.system = 'http://unitsofmeasure.org',
-          qty.code = 'kg/m2' "SetValue";
-        } "ExtractPrimitiveValue";
-      } "ProcessAnswer";
-    } "ProcessBmiItem";
-  } "ProcessBmiGroup";
 }
