@@ -40,7 +40,7 @@ group CalculateBodyMassIndex(source src : QR, source heightItem, source weightIt
       src where (%bmi >= 5 and %bmi <= 100) -> tgt.entry as bmiEntry,
       bmiEntry.resource = create('Observation') as bmiObs,
       bmiObs.value = create('Quantity') as qty,
-      qty.value = (%bmi),
+      qty.value = (%bmi.round(1)),
       qty.unit = 'kg/m2',
       qty.system = 'http://unitsofmeasure.org',
       qty.code = 'kg/m2'
