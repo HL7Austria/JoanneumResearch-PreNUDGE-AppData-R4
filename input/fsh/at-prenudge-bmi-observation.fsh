@@ -4,7 +4,7 @@ Profile: AtPrenudgeObservationBodyMassIndex
 Parent: AtPrenudgeObservation
 Id: at-prenudge-bmi-observation
 Title: "AT PreNUDGE Observation Body Mass Index"
-Description: "This FHIR profile defines a Body Mass Index (BMI) Observation based on the FHIR R4 Vital Signs BMI concept. BMI is represented using LOINC 39156-5 and UCUM kg/m2."
+Description: "Body Mass Index (BMI) calculated from self-reported body height and weight in a QuestionnaireResponse. The profile follows the FHIR R4 Vital Signs BMI concept and uses LOINC 39156-5 and UCUM kg/m2."
 
 * category 1..*
 * category = $observation-category#vital-signs "Vital Signs"
