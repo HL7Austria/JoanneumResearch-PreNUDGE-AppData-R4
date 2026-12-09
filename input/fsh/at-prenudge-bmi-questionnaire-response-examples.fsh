@@ -2,7 +2,7 @@ Instance: bmi-questionnaire-response-example
 InstanceOf: AtPrenudgeQuestionnaireResponse
 Usage: #example
 Title: "BMI Questionnaire Response Example"
-Description: "Example of a BMI questionnaire response with body height, body weight and a calculated BMI value."
+Description: "Example of self-reported body height and weight used to calculate BMI."
 
 * questionnaire = Canonical(BmiQuestionnaire)
 * status = #completed
@@ -21,10 +21,6 @@ Description: "Example of a BMI questionnaire response with body height, body wei
   * item[+]
     * linkId = "weight-kg"
     * answer[0].valueDecimal = 81
-
-  * item[+]
-    * linkId = "bmi-kg-m2"
-    * answer[0].valueDecimal = 25.0
 
   * item[+]
     * linkId = "comment"
