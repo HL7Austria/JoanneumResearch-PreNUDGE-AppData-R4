@@ -27,7 +27,7 @@
     "effectiveDateTime": "2026-06-20T09:00:00Z",
     "issued": "2026-06-20T09:00:00Z",
     "valueQuantity": {
-        "value": 20,
+        "value": 20.0,
         "unit": "score",
         "system": "http://unitsofmeasure.org",
         "code": "{score}"

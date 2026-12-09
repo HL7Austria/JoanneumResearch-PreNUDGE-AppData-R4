@@ -18,16 +18,14 @@ group BdsstQuestionnaireResponseToObservation(source src : QR, target tgt : Obs)
   src.authored as authored -> tgt.effectiveDateTime = create('dateTime') as dt,
     dt.value = authored "SetEffective";
 
-  // The questionnaire calculates the total from its ten required answers.
+  // The server calculates the total from the ten item answers (0-4 each);
+  // a total sent by the client is ignored. Without exactly ten answers no value is set.
   src.item as groupItem where linkId = 'bdsst' then {
-    groupItem.item as scoreItem where linkId = 'bdsst-total-score' then {
-      scoreItem.answer as answer then {
-        answer.valueInteger as score then {
-          score.value as number -> tgt.value = create('Quantity') as qty,
-            qty.value = number, qty.unit = 'score',
-            qty.system = 'http://unitsofmeasure.org', qty.code = '{score}' "SetQuantity";
-        } "ExtractValue";
-      } "ProcessAnswer";
-    } "FindTotal";
+    groupItem where (%groupItem.item.where(linkId.startsWith('bdsst-q')).answer.valueCoding.count() = 10) -> tgt.value = create('Quantity') as qty,
+      qty.value = (%groupItem.item.where(linkId.startsWith('bdsst-q')).answer.valueCoding.where(code = '1').count()
+        + %groupItem.item.where(linkId.startsWith('bdsst-q')).answer.valueCoding.where(code = '2').count() * 2
+        + %groupItem.item.where(linkId.startsWith('bdsst-q')).answer.valueCoding.where(code = '3').count() * 3
+        + %groupItem.item.where(linkId.startsWith('bdsst-q')).answer.valueCoding.where(code = '4').count() * 4),
+      qty.unit = 'score', qty.system = 'http://unitsofmeasure.org', qty.code = '{score}' "SetQuantity";
   } "FindBdsst";
 }
