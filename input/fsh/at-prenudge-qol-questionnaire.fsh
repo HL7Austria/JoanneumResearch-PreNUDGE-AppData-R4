@@ -509,8 +509,32 @@ Usage: #definition
       * url = $calcExp
       * valueExpression
         * language = #text/fhirpath
-        * description = "Transformierter Score: ((Mittelwert - 1) * 25)"
+        * description = "PreNUDGE-Erweiterung: WHO overall (Mittelwert Q1, Q2) transformiert auf 0-100: ((Mittelwert - 1) * 25)"
         * expression = "((%resource.repeat(item).where(linkId='general-raw').answer.valueDecimal / 2) - 1) * 25"
+
+  * item[+]
+    * linkId = "q1-score"
+    * text = "Q1 Lebensqualität (0-100)"
+    * type = #decimal
+    * readOnly = true
+    * extension[+]
+      * url = $calcExp
+      * valueExpression
+        * language = #text/fhirpath
+        * description = "Transformierter Score: (Q1 - 1) * 25 (WHO f1b)"
+        * expression = "(%resource.repeat(item).where(linkId='Q1').answer.valueCoding.code.substring(1).toInteger() - 1) * 25"
+
+  * item[+]
+    * linkId = "q2-score"
+    * text = "Q2 Zufriedenheit mit der Gesundheit (0-100)"
+    * type = #decimal
+    * readOnly = true
+    * extension[+]
+      * url = $calcExp
+      * valueExpression
+        * language = #text/fhirpath
+        * description = "Transformierter Score: (Q2 - 1) * 25 (WHO f2b)"
+        * expression = "(%resource.repeat(item).where(linkId='Q2').answer.valueCoding.code.substring(1).toInteger() - 1) * 25"
 
   * item[+]
     * linkId = "domain1-raw"
