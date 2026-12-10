@@ -171,6 +171,12 @@ Description: "Example of a completed WHOQOL-BREF QuestionnaireResponse including
     * linkId = "general-score"
     * answer[+].valueDecimal = 75.0
   * item[+]
+    * linkId = "q1-score"
+    * answer[+].valueDecimal = 75.0
+  * item[+]
+    * linkId = "q2-score"
+    * answer[+].valueDecimal = 75.0
+  * item[+]
     * linkId = "domain1-raw"
     * answer[+].valueDecimal = 28
   * item[+]

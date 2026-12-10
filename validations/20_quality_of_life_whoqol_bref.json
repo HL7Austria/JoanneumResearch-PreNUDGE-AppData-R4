@@ -67,6 +67,40 @@
             "code": {
                 "coding": [
                     {
+                        "system": "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/whoqol-bref-score",
+                        "code": "q1-score",
+                        "display": "Q1 overall quality of life (0\u2013100)"
+                    }
+                ]
+            },
+            "valueQuantity": {
+                "value": 75.0,
+                "unit": "score",
+                "system": "http://unitsofmeasure.org",
+                "code": "{score}"
+            }
+        },
+        {
+            "code": {
+                "coding": [
+                    {
+                        "system": "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/whoqol-bref-score",
+                        "code": "q2-score",
+                        "display": "Q2 satisfaction with health (0\u2013100)"
+                    }
+                ]
+            },
+            "valueQuantity": {
+                "value": 75.0,
+                "unit": "score",
+                "system": "http://unitsofmeasure.org",
+                "code": "{score}"
+            }
+        },
+        {
+            "code": {
+                "coding": [
+                    {
                         "system": "http://snomed.info/sct",
                         "code": "19388002",
                         "display": "Physical"

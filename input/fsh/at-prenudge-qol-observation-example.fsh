@@ -2,7 +2,7 @@ Instance: whoqol-bref-score-example
 InstanceOf: AtPrenudgeObservationWHOQOLBrefScore
 Usage: #example
 Title: "WHOQOL-BREF O Score only mapped from Q"
-Description: "Example of a WHOQOL-BREF score observation with a general score and all four domain scores."
+Description: "Example of a WHOQOL-BREF score observation with the general score, the Q1 and Q2 scores and all four domain scores."
 
 * identifier[+]
   * system = "https://www.joanneum.at"
@@ -18,6 +18,22 @@ Description: "Example of a WHOQOL-BREF score observation with a general score an
 
 * component[generalized]
   * code = http://snomed.info/sct#60132005 "Generalized"
+  * valueQuantity
+    * value = 75.0
+    * unit = "score"
+    * system = "http://unitsofmeasure.org"
+    * code = #{score}
+
+* component[q1]
+  * code = https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/whoqol-bref-score#q1-score "Q1 overall quality of life (0–100)"
+  * valueQuantity
+    * value = 75.0
+    * unit = "score"
+    * system = "http://unitsofmeasure.org"
+    * code = #{score}
+
+* component[q2]
+  * code = https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/whoqol-bref-score#q2-score "Q2 satisfaction with health (0–100)"
   * valueQuantity
     * value = 75.0
     * unit = "score"

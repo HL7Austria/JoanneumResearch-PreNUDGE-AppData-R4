@@ -1,7 +1,7 @@
 ValueSet: AtPrenudgeValueSetQolWHOQOLBrefScoreTypeVS
 Id:  prenudge-whoqol-bref-score-type
 Title: "AT PreNUDGE WHOQOL-BREF Score Type ValueSet"
-Description: "ValueSet containing SNOMED CT codes for differentiating WHOQOL-BREF overall and domain scores."
+Description: "ValueSet containing SNOMED CT codes for differentiating WHOQOL-BREF overall, single-item and domain scores."
 * ^url = "https://fhir.hl7.at/prenudge/appdata/r4/ValueSet/prenudge-whoqol-bref-score-type"
 * ^status = #active
 * ^experimental = false
@@ -10,6 +10,8 @@ Description: "ValueSet containing SNOMED CT codes for differentiating WHOQOL-BRE
 Beschreibung: Enthält durch SNOMED International urheberrechtlich geschützte Information. Jede Verwendung von SNOMED CT in Österreich erfordert eine aufrechte Affiliate Lizenz oder eine Sublizenz. Die entsprechende Lizenz ist kostenlos, vorausgesetzt die Verwendung findet nur in Österreich statt und erfüllt die Bedingungen des Affiliate License Agreements. Affiliate Lizenzen können über das Member Licensing and Distribution Service (MLDS) direkt beim jeweiligen NRC beantragt werden.https://wiki.hl7.at/index.php?title=SCT:SNOMED_CT"
 
 * http://snomed.info/sct#60132005 "Generalized"
+* https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/whoqol-bref-score#q1-score "Q1 overall quality of life (0–100)"
+* https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/whoqol-bref-score#q2-score "Q2 satisfaction with health (0–100)"
 * http://snomed.info/sct#19388002 "Physical"
 * http://snomed.info/sct#60224009 "Psychologic"
 * http://snomed.info/sct#272151006 "Relationships"
