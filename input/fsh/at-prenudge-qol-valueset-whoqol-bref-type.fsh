@@ -1,7 +1,7 @@
 ValueSet: AtPrenudgeValueSetQolWHOQOLBrefScoreTypeVS
 Id:  prenudge-whoqol-bref-score-type
 Title: "AT PreNUDGE WHOQOL-BREF Score Type ValueSet"
-Description: "ValueSet containing SNOMED CT codes for differentiating WHOQOL-BREF overall, single-item and domain scores."
+Description: "ValueSet for differentiating WHOQOL-BREF overall, single-item and domain scores: SNOMED CT codes for the general and domain scores, PreNUDGE codes q1-score and q2-score for the transformed single items Q1 (LOINC item 98918-6) and Q2 (LOINC item 98919-4)."
 * ^url = "https://fhir.hl7.at/prenudge/appdata/r4/ValueSet/prenudge-whoqol-bref-score-type"
 * ^status = #active
 * ^experimental = false
