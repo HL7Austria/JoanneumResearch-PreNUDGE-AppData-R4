@@ -18,7 +18,7 @@ Usage: #definition
 * subjectType = #Patient
 * language = #de-AT
 * code[+] = http://loinc.org#98917-8 "WHO Quality of life-BREF [WHOQOL_BREF]"
-* code[+] = http://snomed.info/sct#405152002
+* code[+] = http://snomed.info/sct#405152002 "Quality of life satisfaction"
 
 // ============================================================
 // Einleitung

@@ -10,7 +10,7 @@ The four domain scores and the single items Q1 and Q2 follow the WHO scoring syn
 
 LOINC 98944-2 "Total score [WHOQOL_BREF]" is not used: the WHO scoring defines no total score across all items."""
 
-// LOINC 98917-8 is required; further codings such as SNOMED CT 405152002 "Quality of life" are allowed.
+// LOINC 98917-8 is required; further codings such as SNOMED CT 405152002 "Quality of life satisfaction" are allowed.
 * code = http://loinc.org#98917-8 "WHO Quality of life-BREF [WHOQOL_BREF]"
 
 * value[x] 0..0
