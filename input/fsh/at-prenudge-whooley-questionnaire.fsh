@@ -6,16 +6,16 @@ Usage: #definition
 
 * url = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WhooleyQuestionnaire"
 * name = "WhooleyQuestionnaire"
-* title = "PHQ-2; \"Whooley Questions\""
+* title = "Whooley Questions"
 * status = #active
 * language = #de-AT
 * subjectType = #Patient
-* description = "Short screening for emotional burden and depressive disorders (Whooley Questions / PHQ-2 Yes/No version) as referenced in the Nationale VersorgungsLeitlinie (NVL) Depression (AWMF nvl-005, https://register.awmf.org/de/leitlinien/detail/nvl-005). Reference period: last month (deviating from the standard PHQ-2 period of two weeks). When both questions are answered 'Yes', the instrument identifies depressive disorders with a sensitivity of 96% and a specificity of 57%."
+* description = "Short screening for emotional burden and depressive disorders (Whooley Questions, yes/no) as referenced in the Nationale VersorgungsLeitlinie (NVL) Depression (AWMF nvl-005, https://register.awmf.org/de/leitlinien/detail/nvl-005). Reference period: last month. When both questions are answered 'Yes', the instrument identifies depressive disorders with a sensitivity of 96% and a specificity of 57%."
 * copyright = "Based on the Nationale VersorgungsLeitlinie (NVL) Depression, AWMF nvl-005. https://register.awmf.org/de/leitlinien/detail/nvl-005"
 
 * item[+]
   * linkId = "whooley"
-  * text = "PHQ-2; \"Whooley Questions\""
+  * text = "Whooley Questions"
   * type = #group
 
   * item[+]
