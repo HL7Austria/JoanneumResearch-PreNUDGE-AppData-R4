@@ -129,7 +129,7 @@ Usage: #definition
   * item[+]
     * linkId = "Q5"
     * code = http://loinc.org#98922-8
-    * text = "Wie sehr genießen Sie das Leben?"
+    * text = "Wie gut können Sie Ihr Leben genießen?"
     * type = #choice
     * required = true
     * answerOption[+].valueCoding = $whoqol-scale#I1 "Überhaupt nicht"
@@ -141,7 +141,7 @@ Usage: #definition
   * item[+]
     * linkId = "Q6"
     * code = http://loinc.org#98923-6
-    * text = "In welchem Ausmaß empfinden Sie Ihr Leben als sinnvoll?"
+    * text = "Betrachten Sie Ihr Leben als sinnvoll?"
     * type = #choice
     * required = true
     * answerOption[+].valueCoding = $whoqol-scale#I1 "Überhaupt nicht"
@@ -177,7 +177,7 @@ Usage: #definition
   * item[+]
     * linkId = "Q9"
     * code = http://loinc.org#98926-9
-    * text = "Wie gesund ist Ihre unmittelbare Umgebung?"
+    * text = "Wie gesund sind die Umweltbedingungen in Ihrem Wohngebiet?"
     * type = #choice
     * required = true
     * answerOption[+].valueCoding = $whoqol-scale#I1 "Überhaupt nicht"
@@ -238,7 +238,7 @@ Usage: #definition
   * item[+]
     * linkId = "Q13"
     * code = http://loinc.org#98930-1
-    * text = "Wie verfügbar sind die Informationen für Sie, die Sie im Alltag brauchen?"
+    * text = "Haben Sie Zugang zu den Informationen, die Sie für das tägliche Leben brauchen?"
     * type = #choice
     * required = true
     * answerOption[+].valueCoding = $whoqol-scale#C1 "Überhaupt nicht"
