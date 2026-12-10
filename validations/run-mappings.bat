@@ -44,5 +44,9 @@ malac-hd -s -m ..\input\maps\at-prenudge-pss4-q-to-o.map -ti ..\fsh-generated\re
 
 malac-hd -s -m ..\input\maps\at-prenudge-pss10-q-to-o.map -ti ..\fsh-generated\resources\QuestionnaireResponse-pss10-response-example.json  -to 14_self-reported_stress_pss10.json
 
+malac-hd -s -m ..\input\maps\at-prenudge-q-to-o-base.map -m ..\input\maps\at-prenudge-alcoholuse-q-mapping-frequency-to-o-drinks-per-day.map -ti ..\fsh-generated\resources\QuestionnaireResponse-AlcoholResponseDaily.json -to 20_alcoholuse_estimated_obs.json
+
+malac-hd -s -m ..\input\maps\at-prenudge-q-to-o-base.map -m ..\input\maps\at-prenudge-alcoholuse-q-mapping-frequency-to-o-drinks-per-day.map -ti ..\fsh-generated\resources\QuestionnaireResponse-AlcoholResponseNever.json -to 21_alcoholuse_never_obs.json
+
 @rem -co convert output liefert ein Phyton Skript, womit man das debugging machen kann
 @rem malac-hd -s -m ..\input\maps\at-prenudge-sleep-duration-mapping.map -co sleep-duration.py

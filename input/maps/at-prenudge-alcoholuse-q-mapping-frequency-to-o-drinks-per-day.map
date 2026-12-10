@@ -2,61 +2,71 @@ map "https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/AlcoholQuestionnaireRe
 
 /// url = "https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/AlcoholQuestionnaireResponseToObservation"
 /// name = "AlcoholQuestionnaireResponseToObservation"
-/// title = "Alcohol Use Q mapping frequency to O drinks per day"
+/// title = "Alcohol Use QuestionnaireResponse to APS-based Observation"
 /// status = "active"
 
 uses "http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse" alias QR as source
 uses "http://hl7.org/fhir/StructureDefinition/Observation" alias Obs as target
-uses "http://hl7.org/fhir/StructureDefinition/Coding" alias Coding as source
 
-imports "http://hl7.org/fhir/StructureMap/*"
 imports "https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/QuestionnaireResponseToObservationBase"
 
 group AlcoholQuestionnaireResponseToObservation(source src : QR, target tgt : Obs) {
   src then SetObservationBase(src, tgt) "Base";
-  src -> tgt.meta as meta, meta.profile = 'https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-alcoholuse-observation' "SetProfile";
-  src -> tgt.code = cc('http://loinc.org', '74013-4', 'Alcoholic drinks per day') "SetCode";
-  // EffectiveDateTime from authored
-  src.authored as authored -> tgt.effectiveDateTime = create('dateTime') as dt,
-    dt.value = authored "SetEffective";
-  src.item as item where linkId = 'alcohol-frequency' then MapAlcoholFrequency(item, tgt) "ProcessItem";
-}
+  src -> tgt.meta = create('Meta') as meta,
+    meta.profile = 'https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-alcoholuse-observation' "SetProfile";
+  // Preserve the supplied precision. A date without a time cannot be copied to issued (instant).
+  src as response where (authored.exists()) -> tgt.effective = create('dateTime') as effective,
+    effective.value = (%response.authored.toString()) "SetEffective";
+  src as response where (authored.toString().length() <= 10) ->
+    tgt.issued = (now()) "SetIssuedForDateOnly";
 
-group MapAlcoholFrequency(source src : QR, target tgt : Obs) {
-  src.answer as answer then {
-    answer.valueCoding as coding then MapAlcoholCodingToQuantity(coding, tgt) "MapValueCoding";
-  } "ProcessAnswer";
+  // Use category midpoints. The two open frequency categories are represented by
+  // 6.5 days/week (daily or almost daily) and 6 days/year (less than monthly).
+  // The open quantity category 16 or more is represented by 16.
+  // Keep eight decimal places on the frequency numerators so the HL7 engine
+  // retains enough precision during division. Round the estimate after multiplication.
+  src as response ->
+    tgt.code = cc('http://loinc.org', '74013-4', 'Alcoholic drinks per day') as measure,
+    (%response.item.where(linkId = 'alcohol-frequency').answer.value.ofType(Coding)
+      .where(system = 'http://snomed.info/sct').code.select(
+        iif($this = '69620002', 6.50000000 / 7,
+        iif($this = '307447001', 5.50000000 / 7,
+        iif($this = '396113003', 3.50000000 / 7,
+        iif($this = '229800002', 1.50000000 / 7,
+        iif($this = '307452006', 30.00000000 / 365,
+        iif($this = '307450003', 12.00000000 / 365,
+        iif($this = '445547001', 6.00000000 / 365,
+        iif($this = '105542008' or $this = '783261004', 0.0, {}))))))))
+      ).toDecimal()) as drinkingDayRate,
+    (%response.item.where(linkId = 'alcohol-drinks-per-drinking-day').answer.value.ofType(Coding)
+      .where(system = 'https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-alcoholuse-drinks-per-drinking-day').code.select(
+        iif($this = '16-or-more', 16.0,
+        iif($this = '10-15', 12.5,
+        iif($this = '6-9', 7.5,
+        iif($this = '4-5', 4.5,
+        iif($this = '3', 3.0,
+        iif($this = '2', 2.0,
+        iif($this = '1', 1.0,
+        iif($this = '0', 0.0, {}))))))))
+      ).toDecimal()) as drinksOnDrinkingDay then {
+    // The note uses a fixed literal. See MaLaC-HD issue #128 for mapping a FHIR string to Annotation.text.
+    // https://gitlab.com/cdehealth/malac-hd/-/issues/128
+    response as answers where (
+      (%drinkingDayRate > 0 and %drinksOnDrinkingDay > 0) or
+      (%drinkingDayRate = 0 and %drinksOnDrinkingDay = 0)
+    ) ->
+      measure.text = 'Estimated average alcoholic drinks per calendar day over the previous 12 months',
+      tgt.value = create('Quantity') as qty,
+      qty.value = ((%drinkingDayRate * %drinksOnDrinkingDay).round(2)),
+      qty.unit = 'drinks/day', qty.system = 'http://unitsofmeasure.org', qty.code = '{drinks}/d',
+      tgt.note = create('Annotation') as estimate,
+      estimate.text = 'Estimated average per calendar day over the 12 months before assessment, based on self-reported frequency and quantity categories.' "SetEstimatedDailyAverage";
 
-  // TODO: Note mapping disabled due to MaLaC-HD limitation
-  // Annotation.text (markdown) target not supported with FHIR string source
-  // See: https://gitlab.com/cdehealth/malac-hd/-/issues/128
-}
-
-group MapAlcoholCodingToQuantity(source coding : Coding, target tgt : Obs) {
-  coding.code as c where $this = '69620002' ->
-    tgt.value = create('Quantity') as qty, qty.value = '1', qty.unit = 'drinks/day', qty.system = 'http://unitsofmeasure.org', qty.code = '{drinks}/d' "MapDaily";
-
-  coding.code as c where $this = '307447001' ->
-    tgt.value = create('Quantity') as qty, qty.value = '0.79', qty.unit = 'drinks/day', qty.system = 'http://unitsofmeasure.org', qty.code = '{drinks}/d' "MapSixTimesWeekly";
-
-  coding.code as c where $this = '396113003' ->
-    tgt.value = create('Quantity') as qty, qty.value = '0.5', qty.unit = 'drinks/day', qty.system = 'http://unitsofmeasure.org', qty.code = '{drinks}/d' "MapThreeToFourTimesWeekly";
-
-  coding.code as c where $this = '229800002' ->
-    tgt.value = create('Quantity') as qty, qty.value = '0.21', qty.unit = 'drinks/day', qty.system = 'http://unitsofmeasure.org', qty.code = '{drinks}/d' "MapTwiceWeekly";
-
-  coding.code as c where $this = '307452006' ->
-    tgt.value = create('Quantity') as qty, qty.value = '0.08', qty.unit = 'drinks/day', qty.system = 'http://unitsofmeasure.org', qty.code = '{drinks}/d' "MapThreeTimesMonthly";
-
-  coding.code as c where $this = '307450003' ->
-    tgt.value = create('Quantity') as qty, qty.value = '0.03', qty.unit = 'drinks/day', qty.system = 'http://unitsofmeasure.org', qty.code = '{drinks}/d' "MapOnceMonthly";
-
-  coding.code as c where $this = '445547001' ->
-    tgt.value = create('Quantity') as qty, qty.value = '0.02', qty.unit = 'drinks/day', qty.system = 'http://unitsofmeasure.org', qty.code = '{drinks}/d' "MapEveryTwoMonths";
-
-  coding.code as c where $this = '105542008' ->
-    tgt.value = create('Quantity') as qty, qty.value = '0.001', qty.unit = 'drinks/day', qty.system = 'http://unitsofmeasure.org', qty.code = '{drinks}/d' "MapCurrentNonDrinker";
-
-  coding.code as c where $this = '783261004' ->
-    tgt.value = create('Quantity') as qty, qty.value = '0', qty.unit = 'drinks/day', qty.system = 'http://unitsofmeasure.org', qty.code = '{drinks}/d' "MapLifetimeNonDrinker";
+    response as answers where (
+      %drinkingDayRate.empty() or %drinksOnDrinkingDay.empty() or
+      (%drinkingDayRate = 0 and %drinksOnDrinkingDay > 0) or
+      (%drinkingDayRate > 0 and %drinksOnDrinkingDay = 0)
+    ) ->
+      tgt.dataAbsentReason = cc('http://terminology.hl7.org/CodeSystem/data-absent-reason', 'unknown', 'Unknown') "SetAbsentDailyAverage";
+  } "EstimateDailyAverage";
 }

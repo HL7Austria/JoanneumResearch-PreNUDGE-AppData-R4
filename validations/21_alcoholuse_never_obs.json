@@ -1,0 +1,55 @@
+{
+    "resourceType": "Observation",
+    "meta": {
+        "profile": [
+            "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-alcoholuse-observation"
+        ]
+    },
+    "identifier": [
+        {
+            "system": "https://www.joanneum.at",
+            "value": "qr-alc-2026-02-27-001"
+        }
+    ],
+    "status": "final",
+    "code": {
+        "coding": [
+            {
+                "system": "http://loinc.org",
+                "code": "74013-4",
+                "display": "Alcoholic drinks per day"
+            }
+        ],
+        "text": "Estimated average alcoholic drinks per calendar day over the previous 12 months"
+    },
+    "subject": {
+        "reference": "Patient/example"
+    },
+    "effectiveDateTime": "2026-02-27T00:00:00Z",
+    "issued": "2026-02-27T00:00:00Z",
+    "valueQuantity": {
+        "value": 0.00,
+        "unit": "drinks/day",
+        "system": "http://unitsofmeasure.org",
+        "code": "{drinks}/d"
+    },
+    "note": [
+        {
+            "text": "Estimated average per calendar day over the 12 months before assessment, based on self-reported frequency and quantity categories."
+        }
+    ],
+    "method": {
+        "coding": [
+            {
+                "system": "http://snomed.info/sct",
+                "code": "87982008",
+                "display": "Manual"
+            }
+        ]
+    },
+    "derivedFrom": [
+        {
+            "reference": "QuestionnaireResponse/AlcoholResponseNever"
+        }
+    ]
+}

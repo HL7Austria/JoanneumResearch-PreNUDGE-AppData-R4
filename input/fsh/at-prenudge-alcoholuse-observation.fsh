@@ -3,7 +3,7 @@ Parent: AtApsObservationAlcoholUse
 //TODO: check if for alcohol we also need the overall prenudge observation, this here would be much cleaner and easier to implement
 Id: at-prenudge-alcoholuse-observation
 Title: "AT PreNUDGE Observation Alcohol Use"
-Description: "This FHIR profile is derived from the APS Observation Alcohol Use profile. Additional fields from the PreNUDGE Observation profile are added."
+Description: "APS-based profile for alcohol consumption in drinks per calendar day. Apps submit the alcohol QuestionnaireResponse, and the server generates this Observation. Values are estimated for the 12 months before assessment in questionnaire serving sizes. The linked QuestionnaireResponse preserves the reported categories. Missing, unsupported or contradictory answers are represented with dataAbsentReason."
 
 // -------------------------------------------------------------------------------------------------------------------
 // from PreNUDGE Observation profile, as multiple inheritance not possible in R4
@@ -21,7 +21,7 @@ Description: "This FHIR profile is derived from the APS Observation Alcohol Use 
 
 * method 1..
 * method from AtPrenudgeValueSetMethodManualAutomated
-* method ^short = "Manual if derived from a QuestionnaireResponse; Automated only if a plausible automated source is documented"
+* method ^short = "Manual for self-reported values; Automated only if transferred from a device or health platform without manual entry and the device is documented"
 
 * dataAbsentReason MS
 * dataAbsentReason ^short = "Reason why no clinically or analytically meaningful result is available"
@@ -42,4 +42,4 @@ Description: "This FHIR profile is derived from the APS Observation Alcohol Use 
 
 * value[x] 0..1
 * value[x] only Quantity
-* value[x] ^short = "Set to Quantity (drinks/day), as recommended in Observation Social History - Alcohol Use (IPS)"
+* value[x] ^short = "Drinks per calendar day. When derived from the questionnaire, estimated over the 12 months before assessment."
