@@ -88,8 +88,26 @@ jobs:
         echo "*.tgz binary" >> ./output/.gitattributes
         echo "*.tar binary" >> ./output/.gitattributes
 
+    # Other builds (this or other IG repositories) may push to the pages branch at the same time,
+    # which rejects our push. Retry once after a random pause; the action clones pages afresh.
     - name: Deploy Implementation Guide
+      id: deploy
       if: success()
+      continue-on-error: true
+      uses: peaceiris/actions-gh-pages@v4
+      with:
+        personal_token: ${{ secrets.ROBO_OLIVER }}
+        external_repository: HL7Austria/hl7austria.github.io
+        publish_branch: pages
+        publish_dir: ./output
+        destination_dir: ./r4-JoanneumResearch-PreNUDGE-AppData-${{ steps.extract_branch.outputs.branch }}
+
+    - name: Wait before retrying the deployment
+      if: steps.deploy.outcome == 'failure'
+      run: sleep $((60 + RANDOM % 60))
+
+    - name: Deploy Implementation Guide (retry)
+      if: steps.deploy.outcome == 'failure'
       uses: peaceiris/actions-gh-pages@v4
       with:
         personal_token: ${{ secrets.ROBO_OLIVER }}
