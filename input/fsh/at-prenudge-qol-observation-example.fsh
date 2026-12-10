@@ -9,7 +9,7 @@ Description: "Example of a WHOQOL-BREF score observation with the general score,
   * value = "qr-whoqol-2026-02-28-001"
 * status = #final
 * code.coding[+] = http://loinc.org#98917-8 "WHO Quality of life-BREF [WHOQOL_BREF]"
-* code.coding[+] = http://snomed.info/sct#405152002 "Quality of life"
+* code.coding[+] = http://snomed.info/sct#405152002 "Quality of life satisfaction"
 * subject = Reference(Patient/example)
 * effectiveDateTime = "2026-02-28T10:30:00Z"
 * issued = "2026-02-28T10:30:00Z"

@@ -19,7 +19,7 @@ group WHOQOLBrefQuestionnaireResponseToObservation(source src : QR, target tgt :
     code.coding = create('Coding') as sct,
     sct.system = 'http://snomed.info/sct',
     sct.code = '405152002',
-    sct.display = 'Quality of life' "SetCode";
+    sct.display = 'Quality of life satisfaction' "SetCode";
   // EffectiveDateTime from authored
   src.authored as authored -> tgt.effectiveDateTime = create('dateTime') as dt,
     dt.value = authored "SetEffective";
