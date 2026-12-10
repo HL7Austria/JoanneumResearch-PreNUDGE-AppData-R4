@@ -42,5 +42,7 @@ malac-hd -s -m ..\input\maps\at-prenudge-whooley-q-to-o.map -ti ..\fsh-generated
 
 malac-hd -s -m ..\input\maps\at-prenudge-q-to-o-base.map -m ..\input\maps\at-prenudge-bdsst-q-to-o.map -ti ..\fsh-generated\resources\QuestionnaireResponse-bdsst-response-example.json -to 13_self-reported_stress_bdsst.json
 
+malac-hd -s -m ..\input\maps\at-prenudge-q-to-o-base.map -m ..\input\maps\at-prenudge-qol-mapping-q-score-to-o-score.map -ti ..\fsh-generated\resources\QuestionnaireResponse-whoqol-bref-response-example.json -to 20_quality_of_life_whoqol_bref.json
+
 @rem -co convert output liefert ein Phyton Skript, womit man das debugging machen kann
 @rem malac-hd -s -m ..\input\maps\at-prenudge-sleep-duration-mapping.map -co sleep-duration.py

@@ -2,9 +2,10 @@ Profile: AtPrenudgeObservationWHOQOLBrefScore
 Parent: AtPrenudgeObservation
 Id:  at-prenudge-whoqol-bref-score-observation
 Title: "AT PreNUDGE Observation WHOQOL-BREF Score"
-Description: "Observation profile for recording WHOQOL-BREF domain scores. The overall score is represented in Observation.value, individual domain scores are recorded as components."
+Description: "Observation profile for recording WHOQOL-BREF scores. The general score (Q1 and Q2) and the four domain scores are recorded as components on a 0–100 scale; Observation.value is not used."
 
-* code = http://snomed.info/sct#405152002
+// LOINC 98917-8 is required; further codings such as SNOMED CT 405152002 "Quality of life" are allowed.
+* code = http://loinc.org#98917-8 "WHO Quality of life-BREF [WHOQOL_BREF]"
 
 * value[x] 0..0
 * value[x] ^short = "Not used. All scores are represented as components."

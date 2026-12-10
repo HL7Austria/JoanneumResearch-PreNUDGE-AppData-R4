@@ -1,0 +1,135 @@
+{
+    "resourceType": "Observation",
+    "meta": {
+        "profile": [
+            "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-whoqol-bref-score-observation"
+        ]
+    },
+    "identifier": [
+        {
+            "system": "https://www.joanneum.at",
+            "value": "qr-whoqol-2026-02-28-001"
+        }
+    ],
+    "status": "final",
+    "code": {
+        "coding": [
+            {
+                "system": "http://loinc.org",
+                "code": "98917-8",
+                "display": "WHO Quality of life-BREF [WHOQOL_BREF]"
+            },
+            {
+                "system": "http://snomed.info/sct",
+                "code": "405152002",
+                "display": "Quality of life"
+            }
+        ]
+    },
+    "subject": {
+        "reference": "Patient/example"
+    },
+    "effectiveDateTime": "2026-02-28T10:30:00Z",
+    "issued": "2026-02-28T10:30:00Z",
+    "method": {
+        "coding": [
+            {
+                "system": "http://snomed.info/sct",
+                "code": "87982008",
+                "display": "Manual"
+            }
+        ]
+    },
+    "derivedFrom": [
+        {
+            "reference": "QuestionnaireResponse/whoqol-bref-response-example"
+        }
+    ],
+    "component": [
+        {
+            "code": {
+                "coding": [
+                    {
+                        "system": "http://snomed.info/sct",
+                        "code": "60132005",
+                        "display": "Generalized"
+                    }
+                ]
+            },
+            "valueQuantity": {
+                "value": 75.0,
+                "unit": "score",
+                "system": "http://unitsofmeasure.org",
+                "code": "{score}"
+            }
+        },
+        {
+            "code": {
+                "coding": [
+                    {
+                        "system": "http://snomed.info/sct",
+                        "code": "19388002",
+                        "display": "Physical"
+                    }
+                ]
+            },
+            "valueQuantity": {
+                "value": 75.0,
+                "unit": "score",
+                "system": "http://unitsofmeasure.org",
+                "code": "{score}"
+            }
+        },
+        {
+            "code": {
+                "coding": [
+                    {
+                        "system": "http://snomed.info/sct",
+                        "code": "60224009",
+                        "display": "Psychologic"
+                    }
+                ]
+            },
+            "valueQuantity": {
+                "value": 62.5,
+                "unit": "score",
+                "system": "http://unitsofmeasure.org",
+                "code": "{score}"
+            }
+        },
+        {
+            "code": {
+                "coding": [
+                    {
+                        "system": "http://snomed.info/sct",
+                        "code": "272151006",
+                        "display": "Relationships"
+                    }
+                ]
+            },
+            "valueQuantity": {
+                "value": 66.7,
+                "unit": "score",
+                "system": "http://unitsofmeasure.org",
+                "code": "{score}"
+            }
+        },
+        {
+            "code": {
+                "coding": [
+                    {
+                        "system": "http://snomed.info/sct",
+                        "code": "276339004",
+                        "display": "Environment"
+                    }
+                ]
+            },
+            "valueQuantity": {
+                "value": 59.4,
+                "unit": "score",
+                "system": "http://unitsofmeasure.org",
+                "code": "{score}"
+            }
+        }
+    ]
+}
