@@ -4,8 +4,9 @@ name: PublishIG
 
 # Run on updates to the master
 on:
+  workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [ main, develop ]
   pull_request:
     branches: [ main, develop ]
 
