@@ -18,18 +18,13 @@ group SleepDurationQuestionnaireResponseToObservation(source src : QR, target tg
   src -> tgt.meta = create('Meta') as meta,
     meta.profile = 'https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-sleep-duration-observation' "SetProfile";
   src -> tgt.code = cc('http://loinc.org', '93832-4', 'Sleep duration') "SetCode";
+  // effectiveDateTime from authored: the questionnaire has no date item (#73)
+  src.authored as authored -> tgt.effectiveDateTime = authored "SetEffectiveDateTime";
   src.item as item where linkId = 'sleep-duration' then MapSleepDuration(item, tgt) "ProcessItem";
 }
 
 group MapSleepDuration(source src : QR, target tgt : Obs) {
   src.answer as answer then {
-
-    // effectiveDateTime from nested date item
-    answer.item as dtItem where linkId = 'date' then {
-      dtItem.answer as dtAns then {
-        dtAns.valueDate as dt -> tgt.effectiveDateTime = dt "SetEffectiveFromDate";
-      } "ExtractDate";
-    } "ProcessDate";
 
     // Map sleep duration value
     answer.valueQuantity as srcQty then MapSleepDurationQuantity(srcQty, tgt) "MapValueQuantity";
