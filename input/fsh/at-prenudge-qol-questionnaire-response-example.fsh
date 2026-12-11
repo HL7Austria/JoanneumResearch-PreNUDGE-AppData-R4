@@ -48,11 +48,11 @@ Description: "Example of a completed WHOQOL-BREF QuestionnaireResponse including
     * answer[+].valueInteger = 5
   * item[+]
     * linkId = "Q5"
-    * text = "Wie sehr genießen Sie das Leben?"
+    * text = "Wie gut können Sie Ihr Leben genießen?"
     * answer[+].valueCoding = $whoqol-scale#I4 "Ziemlich"
   * item[+]
     * linkId = "Q6"
-    * text = "In welchem Ausmaß empfinden Sie Ihr Leben als sinnvoll?"
+    * text = "Betrachten Sie Ihr Leben als sinnvoll?"
     * answer[+].valueCoding = $whoqol-scale#I4 "Ziemlich"
   * item[+]
     * linkId = "Q7"
@@ -64,7 +64,7 @@ Description: "Example of a completed WHOQOL-BREF QuestionnaireResponse including
     * answer[+].valueCoding = $whoqol-scale#I1 "Überhaupt nicht"
   * item[+]
     * linkId = "Q9"
-    * text = "Wie gesund ist Ihre unmittelbare Umgebung?"
+    * text = "Wie gesund sind die Umweltbedingungen in Ihrem Wohngebiet?"
     * answer[+].valueCoding = $whoqol-scale#I5 "Äußerst"
 
 // ============================================================
@@ -86,7 +86,7 @@ Description: "Example of a completed WHOQOL-BREF QuestionnaireResponse including
     * answer[+].valueCoding = $whoqol-scale#C3 "Halbwegs"
   * item[+]
     * linkId = "Q13"
-    * text = "Wie verfügbar sind die Informationen für Sie, die Sie im Alltag brauchen?"
+    * text = "Haben Sie Zugang zu den Informationen, die Sie für das tägliche Leben brauchen?"
     * answer[+].valueCoding = $whoqol-scale#C4 "Überwiegend"
   * item[+]
     * linkId = "Q14"
@@ -169,6 +169,12 @@ Description: "Example of a completed WHOQOL-BREF QuestionnaireResponse including
     * answer[+].valueDecimal = 8
   * item[+]
     * linkId = "general-score"
+    * answer[+].valueDecimal = 75.0
+  * item[+]
+    * linkId = "q1-score"
+    * answer[+].valueDecimal = 75.0
+  * item[+]
+    * linkId = "q2-score"
     * answer[+].valueDecimal = 75.0
   * item[+]
     * linkId = "domain1-raw"
