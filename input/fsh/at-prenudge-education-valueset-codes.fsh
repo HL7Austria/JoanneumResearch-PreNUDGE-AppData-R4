@@ -12,7 +12,7 @@ Description: "Local representation of the six ISCED-based answer groups for the 
 * #isced-2 "ISCED 2: Hauptschule, Neue Mittelschule, AHS-Unterstufe"
 * #isced-3 "ISCED 3: AHS-Oberstufe (mit Matura), Polytechnische Schulen, Lehre ohne Matura, berufsbildende Pflichtschulen, berufs- und lehrerbildende mittlere Schulen, sonstige berufsbildende Schulen, Schulen für den medizinisch-technischen Fachdienst"
 * #isced-4 "ISCED 4: Berufsreifeprüfung (Lehre mit Matura), Gesundheits- und Krankenpflegeschule, mittlere und höhere Speziallehrgänge"
-* #isced-5 "ISCED 5: BHS-Abschluss (HAK, HLW, HTL), Meister-, Werkmeister und Bauhandwerkerschule, Aufbaulehrgänge, Kollegs, berufsbildende Akademie, Universitäter Lehrgang (unter 2 Jahren)"
+* #isced-5 "ISCED 5: BHS-Abschluss (HAK, HLW, HTL), Meister-, Werkmeister- und Bauhandwerkerschule, Aufbaulehrgänge, Kollegs, berufsbildende Akademie, Universitätslehrgang (unter 2 Jahren)"
 * #isced-6-8 "ISCED 6–8: Bachelor-, Master-, Diplom- und Doktoratstudium"
 
 ValueSet: AtPrenudgeValueSetIsced2011EducationLevel

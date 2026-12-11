@@ -37,7 +37,7 @@ group EducationQuestionnaireResponseToObservation(source src : QR, target tgt : 
     tgt.valueCodeableConcept = cc('https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level', 'isced-4', 'ISCED 4: Berufsreifeprüfung (Lehre mit Matura), Gesundheits- und Krankenpflegeschule, mittlere und höhere Speziallehrgänge') "mapIsced4";
 
   educationItem.answer as answer where answer.valueCoding.code = 'isced-5' ->
-    tgt.valueCodeableConcept = cc('https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level', 'isced-5', 'ISCED 5: BHS-Abschluss (HAK, HLW, HTL), Meister-, Werkmeister und Bauhandwerkerschule, Aufbaulehrgänge, Kollegs, berufsbildende Akademie, Universitäter Lehrgang (unter 2 Jahren)') "mapIsced5";
+    tgt.valueCodeableConcept = cc('https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level', 'isced-5', 'ISCED 5: BHS-Abschluss (HAK, HLW, HTL), Meister-, Werkmeister- und Bauhandwerkerschule, Aufbaulehrgänge, Kollegs, berufsbildende Akademie, Universitätslehrgang (unter 2 Jahren)') "mapIsced5";
 
   educationItem.answer as answer where answer.valueCoding.code = 'isced-6-8' ->
     tgt.valueCodeableConcept = cc('https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level', 'isced-6-8', 'ISCED 6–8: Bachelor-, Master-, Diplom- und Doktoratstudium') "mapIsced6To8";
