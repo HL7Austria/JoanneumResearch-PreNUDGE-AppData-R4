@@ -10,7 +10,7 @@ Usage: #definition
 * status = #active
 * experimental = false
 * subjectType = #Patient
-* description = "Questionnaire based on ATHIS 2025 questions DH1–DH4 (STATISTIK AUSTRIA) to self-report daily portions of fruit and vegetables. DH2 is only enabled when DH1 = 'Täglich oder mehrmals täglich'; DH4 is only enabled when DH3 = 'Täglich oder mehrmals täglich'."
+* description = "PreNUDGE minimal-set questionnaire adapted from ATHIS 2025 items DH1–DH4 (Statistics Austria). It asks how often respondents consume fruit and vegetables. DH2 and DH4 ask about portions on a typical day whenever the corresponding food is consumed at least occasionally. The portion definitions and examples are based on ATHIS."
 
 * item[+]
   * linkId = "DH1"
@@ -32,7 +32,7 @@ Usage: #definition
 
 * item[+]
   * linkId = "DH2"
-  * text = "DH2: Wie viele Portionen Obst essen Sie pro Tag? Eine Portion entspricht einer Handvoll Obst.\n\nEine Handvoll Obst kann sein:\n- 1 Apfel, 1 Banane, 1 Pfirsich, 2 Zwetschken, 2 Mandarinen, 2 Kiwis, 3 Marillen, 7 Erdbeeren, eine halbe Grapefruit\n- drei große Löffel ungezuckerter Obstsalat\n- bei halben Portionen aufrunden."
+  * text = "DH2: Wie viele Portionen Obst essen Sie an einem typischen Tag? Eine Portion entspricht einer Handvoll Obst.\n\nEine Handvoll Obst kann sein:\n- 1 Apfel, 1 Banane, 1 Pfirsich, 2 Zwetschken, 2 Mandarinen, 2 Kiwis, 3 Marillen, 7 Erdbeeren, eine halbe Grapefruit\n- drei große Löffel ungezuckerter Obstsalat\n- bei halben Portionen aufrunden."
   * type = #integer
   * required = true
   * repeats = false
@@ -40,6 +40,19 @@ Usage: #definition
     * question = "DH1"
     * operator = #=
     * answerCoding = $athis#diet-daily-or-more
+  * enableWhen[+]
+    * question = "DH1"
+    * operator = #=
+    * answerCoding = $athis#diet-4-6-per-week
+  * enableWhen[+]
+    * question = "DH1"
+    * operator = #=
+    * answerCoding = $athis#diet-1-3-per-week
+  * enableWhen[+]
+    * question = "DH1"
+    * operator = #=
+    * answerCoding = $athis#diet-less-than-once-per-week
+  * enableBehavior = #any
   * extension[+]
     * url = "http://hl7.org/fhir/StructureDefinition/minValue"
     * valueInteger = 1
@@ -71,7 +84,7 @@ Usage: #definition
 
 * item[+]
   * linkId = "DH4"
-  * text = "DH4: Wie viele Portionen Gemüse oder Salat essen Sie pro Tag? Eine Portion entspricht einer Handvoll Gemüse oder Salat.\n\nEine Handvoll Gemüse oder Salat kann sein:\n- 2 Brokkoli-Stämme, 8 Karfiol-Rosen, 4 gehäufte Suppenlöffel Kraut oder Spinat\n- 3 gehäufte Suppenlöffel gedünstetes Gemüse\n- ein mittlerer Paradeiser, ein 5 cm großes Stück Gurke\n- bei halben Portionen aufrunden."
+  * text = "DH4: Wie viele Portionen Gemüse oder Salat essen Sie an einem typischen Tag? Eine Portion entspricht einer Handvoll Gemüse oder Salat.\n\nEine Handvoll Gemüse oder Salat kann sein:\n- 2 Brokkoli-Stämme, 8 Karfiol-Rosen, 4 gehäufte Suppenlöffel Kraut oder Spinat\n- 3 gehäufte Suppenlöffel gedünstetes Gemüse\n- ein mittlerer Paradeiser, ein 5 cm großes Stück Gurke\n- bei halben Portionen aufrunden."
   * type = #integer
   * required = true
   * repeats = false
@@ -79,6 +92,19 @@ Usage: #definition
     * question = "DH3"
     * operator = #=
     * answerCoding = $athis#diet-daily-or-more
+  * enableWhen[+]
+    * question = "DH3"
+    * operator = #=
+    * answerCoding = $athis#diet-4-6-per-week
+  * enableWhen[+]
+    * question = "DH3"
+    * operator = #=
+    * answerCoding = $athis#diet-1-3-per-week
+  * enableWhen[+]
+    * question = "DH3"
+    * operator = #=
+    * answerCoding = $athis#diet-less-than-once-per-week
+  * enableBehavior = #any
   * extension[+]
     * url = "http://hl7.org/fhir/StructureDefinition/minValue"
     * valueInteger = 1

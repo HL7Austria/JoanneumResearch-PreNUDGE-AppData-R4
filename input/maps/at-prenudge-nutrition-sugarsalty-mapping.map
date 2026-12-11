@@ -13,6 +13,8 @@ imports "https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/QuestionnaireRespo
 
 group NutritionSugarSaltyFrequencyQuestionnaireResponseToObservation(source src : QR, target tgt : Obs) {
   src then SetObservationBase(src, tgt) "Base";
+  // The response authoring time is when the dietary answers were gathered.
+  src.authored as authored -> tgt.effectiveDateTime = authored "SetEffectiveDateTime";
   src -> tgt.meta = create('Meta') as meta,
     meta.profile = 'https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-nutrition-sugarsalty-observation' "SetProfile";
   src -> tgt.code = cc('http://snomed.info/sct', '364395008', 'Dietary intake (observable entity)') "SetCode";
@@ -21,11 +23,11 @@ group NutritionSugarSaltyFrequencyQuestionnaireResponseToObservation(source src 
 
 group MapSugarSaltyFrequency(source src : QR, target tgt : Obs) {
   src.answer as answer then {
-    answer.valueCoding as coding where coding.code != 'meta-unknown' and coding.code != 'meta-not-stated' -> tgt.value = create('CodeableConcept') as cc,
+    answer.valueCoding as coding where code != 'meta-unknown' and code != 'meta-not-stated' -> tgt.value = create('CodeableConcept') as cc,
       cc.coding = coding "SetValueCoding";
-    answer.valueCoding as coding where coding.code = 'meta-unknown' ->
+    answer.valueCoding as coding where code = 'meta-unknown' ->
       tgt.dataAbsentReason = cc('http://terminology.hl7.org/CodeSystem/data-absent-reason', 'asked-unknown', 'Asked But Unknown') "MapUnknown";
-    answer.valueCoding as coding where coding.code = 'meta-not-stated' ->
+    answer.valueCoding as coding where code = 'meta-not-stated' ->
       tgt.dataAbsentReason = cc('http://terminology.hl7.org/CodeSystem/data-absent-reason', 'asked-declined', 'Asked But Declined') "MapNotStated";
   } "ProcessAnswer";
 }
