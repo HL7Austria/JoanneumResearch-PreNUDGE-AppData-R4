@@ -26,6 +26,17 @@ Usage: #definition
   * linkId = "alcohol-drinks-per-drinking-day"
   * text = "Wie viele Getränke trinken Sie im Durchschnitt an einem solchen Tag, wenn Sie Alkohol trinken? 1 Glas = 0,3 l Bier, 1/8 l Wein, 4 cl Spirituosen"
   * type = #choice
+  * required = true
+  // Only for drinkers: not shown for "current non-drinker" or "lifetime non-drinker".
+  * enableWhen[+]
+    * question = "alcohol-frequency"
+    * operator = #!=
+    * answerCoding = http://snomed.info/sct#105542008
+  * enableWhen[+]
+    * question = "alcohol-frequency"
+    * operator = #!=
+    * answerCoding = http://snomed.info/sct#783261004
+  * enableBehavior = #all
   * answerOption[+].valueCoding = $alcoholDrinkingDay#16-or-more "16 oder mehr Getränke/Gläser pro Tag"
   * answerOption[+].valueCoding = $alcoholDrinkingDay#10-15 "10–15 Getränke/Gläser pro Tag"
   * answerOption[+].valueCoding = $alcoholDrinkingDay#6-9 "6–9 Getränke/Gläser pro Tag"

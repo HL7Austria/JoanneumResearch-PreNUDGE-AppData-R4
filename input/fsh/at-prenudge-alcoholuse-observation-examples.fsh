@@ -26,7 +26,7 @@ Instance: alcoholuse-never-example
 InstanceOf: AtPrenudgeObservationAlcoholUse
 Usage: #example
 Title: "Alcohol Use O mapped from Q - Non-Drinker"
-Description: "Server-generated observation for a non-drinker who reported zero drinks."
+Description: "Server-generated observation for a lifetime non-drinker (0 drinks per day; the quantity question is not shown)."
 
 * identifier.system = "https://www.joanneum.at"
 * identifier.value = "qr-alc-2026-02-27-001"

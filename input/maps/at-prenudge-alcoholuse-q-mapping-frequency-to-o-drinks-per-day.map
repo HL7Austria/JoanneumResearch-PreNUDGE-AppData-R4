@@ -29,32 +29,30 @@ group AlcoholQuestionnaireResponseToObservation(source src : QR, target tgt : Ob
     tgt.code = cc('http://loinc.org', '74013-4', 'Alcoholic drinks per day') as measure,
     (%response.item.where(linkId = 'alcohol-frequency').answer.value.ofType(Coding)
       .where(system = 'http://snomed.info/sct').code.select(
-        iif($this = '69620002', 6.50000000 / 7,
-        iif($this = '307447001', 5.50000000 / 7,
-        iif($this = '396113003', 3.50000000 / 7,
-        iif($this = '229800002', 1.50000000 / 7,
-        iif($this = '307452006', 30.00000000 / 365,
-        iif($this = '307450003', 12.00000000 / 365,
-        iif($this = '445547001', 6.00000000 / 365,
-        iif($this = '105542008' or $this = '783261004', 0.0, {}))))))))
+        iif($this = '69620002', 13 / 14,
+        iif($this = '307447001', 11 / 14,
+        iif($this = '396113003', 7 / 14,
+        iif($this = '229800002', 3 / 14,
+        iif($this = '307452006', 30 / 365,
+        iif($this = '307450003', 12 / 365,
+        iif($this = '445547001', 6 / 365,
+        iif($this = '105542008' or $this = '783261004', 0, {}))))))))
       ).toDecimal()) as drinkingDayRate,
     (%response.item.where(linkId = 'alcohol-drinks-per-drinking-day').answer.value.ofType(Coding)
       .where(system = 'https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-alcoholuse-drinks-per-drinking-day').code.select(
-        iif($this = '16-or-more', 16.0,
-        iif($this = '10-15', 12.5,
-        iif($this = '6-9', 7.5,
-        iif($this = '4-5', 4.5,
-        iif($this = '3', 3.0,
-        iif($this = '2', 2.0,
-        iif($this = '1', 1.0,
-        iif($this = '0', 0.0, {}))))))))
+        iif($this = '16-or-more', 16,
+        iif($this = '10-15', 25 / 2,
+        iif($this = '6-9', 15 / 2,
+        iif($this = '4-5', 9 / 2,
+        iif($this = '3', 3,
+        iif($this = '2', 2,
+        iif($this = '1', 1,
+        iif($this = '0', 0, {}))))))))
       ).toDecimal()) as drinksOnDrinkingDay then {
     // The note uses a fixed literal. See MaLaC-HD issue #128 for mapping a FHIR string to Annotation.text.
     // https://gitlab.com/cdehealth/malac-hd/-/issues/128
-    response as answers where (
-      (%drinkingDayRate > 0 and %drinksOnDrinkingDay > 0) or
-      (%drinkingDayRate = 0 and %drinksOnDrinkingDay = 0)
-    ) ->
+    // Drinkers: frequency x quantity.
+    response as answers where (%drinkingDayRate > 0 and %drinksOnDrinkingDay > 0) ->
       measure.text = 'Estimated average alcoholic drinks per calendar day over the previous 12 months',
       tgt.value = create('Quantity') as qty,
       qty.value = ((%drinkingDayRate * %drinksOnDrinkingDay).round(2)),
@@ -62,10 +60,19 @@ group AlcoholQuestionnaireResponseToObservation(source src : QR, target tgt : Ob
       tgt.note = create('Annotation') as estimate,
       estimate.text = 'Estimated average per calendar day over the 12 months before assessment, based on self-reported frequency and quantity categories.' "SetEstimatedDailyAverage";
 
+    // Non-drinkers (never, or not in the last 12 months): 0, whether or not the quantity item was answered.
+    // The quantity item is only enabled for drinkers.
+    response as answers where (%drinkingDayRate = 0) ->
+      measure.text = 'Estimated average alcoholic drinks per calendar day over the previous 12 months',
+      tgt.value = create('Quantity') as qty,
+      qty.value = '0',
+      qty.unit = 'drinks/day', qty.system = 'http://unitsofmeasure.org', qty.code = '{drinks}/d',
+      tgt.note = create('Annotation') as estimate,
+      estimate.text = 'Estimated average per calendar day over the 12 months before assessment, based on self-reported frequency and quantity categories.' "SetNonDrinker";
+
     response as answers where (
-      %drinkingDayRate.empty() or %drinksOnDrinkingDay.empty() or
-      (%drinkingDayRate = 0 and %drinksOnDrinkingDay > 0) or
-      (%drinkingDayRate > 0 and %drinksOnDrinkingDay = 0)
+      %drinkingDayRate.empty() or
+      (%drinkingDayRate > 0 and (%drinksOnDrinkingDay.empty() or %drinksOnDrinkingDay = 0))
     ) ->
       tgt.dataAbsentReason = cc('http://terminology.hl7.org/CodeSystem/data-absent-reason', 'unknown', 'Unknown') "SetAbsentDailyAverage";
   } "EstimateDailyAverage";

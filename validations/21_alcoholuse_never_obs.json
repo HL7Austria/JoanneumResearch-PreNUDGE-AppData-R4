@@ -28,7 +28,7 @@
     "effectiveDateTime": "2026-02-27T00:00:00Z",
     "issued": "2026-02-27T00:00:00Z",
     "valueQuantity": {
-        "value": 0.00,
+        "value": 0.0,
         "unit": "drinks/day",
         "system": "http://unitsofmeasure.org",
         "code": "{drinks}/d"
