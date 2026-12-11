@@ -24,7 +24,6 @@ We focus on narrow standardization of the following **PreNUDGE measurements**:
   - Self-assessment of sleep quality – satisfaction with sleep in the past two weeks, collected via question 16 of the [**WHOQOL-BREF questionnaire**](Questionnaire-WhoQolBrefQuestionnaire.html) or the [**standalone sleep questionnaire**](Questionnaire-SleepQualityQuestionnaire.html) and reported as an [**observation**](StructureDefinition-at-prenudge-sleep-quality-observation.html).
 - Sociodemographic Data: **Highest completed education** (ISCED level) (from a [**questionnaire**](Questionnaire-EducationQuestionnaire.html) and from an [**observation**](StructureDefinition-at-prenudge-education-observation.html))
 - **Workability** 
-  - Work-related Sense of Coherence (Work-SoC) - [**questionnaire**](Questionnaire-WorkSocQuestionnaire.html) with a calculated score as an [**observation**](StructureDefinition-at-prenudge-work-soc-score-observation.html)
   - Work Ability Index (WAI) - [**questionnaire**](Questionnaire-WorkAbilityIndexQuestionnaire.html) only
 - Anthropometry: **Body Mass Index** (BMI) in kg/m² (calculated by a StructureMap from height and weight in the [**questionnaire**](Questionnaire-BmiQuestionnaire.html) and recorded as an [**observation**](StructureDefinition-at-prenudge-bmi-observation.html))
 - Psychosocial Factors: 
