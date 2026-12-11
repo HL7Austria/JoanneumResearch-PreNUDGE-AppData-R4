@@ -14,4 +14,5 @@ Description: "Example of a glucometer that automatically transfers capillary blo
   * name = "PreNUDGE Glucometer v1"
   * type = #manufacturer-name
 * modelNumber = "PND-BG-001"
+* version[+].value = "1.0"
 * patient = Reference(Patient/example)
