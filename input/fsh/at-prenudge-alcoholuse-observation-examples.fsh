@@ -57,7 +57,7 @@ Description: "Example of an alcohol use observation for a moderate drinker consu
 * subject = Reference(Patient/example)
 * effectiveDateTime = "2026-03-03"
 * issued = "2026-03-03T00:00:00Z"
-* method = http://snomed.info/sct#8359006 "Automated"
+* method = http://snomed.info/sct#87982008 "Manual"
 * valueQuantity
   * value = 0.5
   * unit = "drinks/day"
