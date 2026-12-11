@@ -57,7 +57,7 @@ in h)."""
 * item[+]
   * linkId   = "Q9"
   * type     = #group
-  * required = true
+  // required is set on the hours/minutes sub-items, not on the group (LHC-Forms, #70)
   * code     = http://loinc.org#87705-0 "Sedentary activity 24 hour"
   * text     = "Wie viel Zeit verbringen Sie insgesamt an einem typischen Tag mit Sitzen oder Ruhen? Die Zeit, die Sie mit Schlafen verbringen, soll ausgeschlossen werden."
   // ── Help / instruction sub-item ──────────────────────────────────────────

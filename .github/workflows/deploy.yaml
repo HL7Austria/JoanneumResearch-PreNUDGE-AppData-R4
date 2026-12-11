@@ -4,10 +4,11 @@ name: PublishIG
 
 # Run on updates to the master
 on:
+  workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [ main, develop ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, develop ]
 
 jobs:
   build:
@@ -70,7 +71,7 @@ jobs:
       run: |
         mkdir input-cache
         mv publisher.jar ./input-cache/publisher.jar
-        java -Djava.awt.headless=true -jar -Dfile.encoding=UTF-8 -Xmx10g -Xms10g ./input-cache/publisher.jar -ig ig.ini
+        java -Djava.awt.headless=true -jar -Dfile.encoding=UTF-8 -Xmx10g -Xms10g ./input-cache/publisher.jar -ig ig.ini -trust-template fhir.base.template
 
     - name: Move index file
       run: |

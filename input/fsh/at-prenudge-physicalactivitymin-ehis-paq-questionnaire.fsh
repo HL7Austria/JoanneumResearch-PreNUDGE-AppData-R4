@@ -93,7 +93,7 @@ Q4–Q6 are captured only."""
 * item[+]
   * linkId   = "Q7"
   * type     = #group
-  * required = true
+  // required is set on the hours/minutes sub-items, not on the group (LHC-Forms, #70)
   * text     = "Wie viel Zeit verbringen Sie insgesamt in einer typischen Woche mit Sport, Fitness oder körperlicher Aktivität in der Freizeit?"
   * item[+]
     * linkId   = "Q7-hours"
