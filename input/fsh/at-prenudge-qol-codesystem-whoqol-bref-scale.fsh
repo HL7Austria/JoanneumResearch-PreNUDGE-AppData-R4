@@ -1,7 +1,7 @@
 CodeSystem: WHOQOLBrefScale
 Id: whoqol-bref-scale
 Title: "AT PreNUDGE WHOQOL-BREF Answer Scales"
-Description: "Consolidated CodeSystem for all answer scales of the WHOQOL-BREF questionnaire."
+Description: "Consolidated CodeSystem for all answer scales of the WHOQOL-BREF questionnaire. The correspondence to the LOINC answer lists is documented on this page."
 * ^url = "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/whoqol-bref-scale"
 * ^status = #active
 * ^experimental = false

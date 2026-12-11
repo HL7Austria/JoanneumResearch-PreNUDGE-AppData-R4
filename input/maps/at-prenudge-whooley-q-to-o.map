@@ -2,7 +2,7 @@ map "https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/WhooleyQuestionnaireRe
 
 /// url = "https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/WhooleyQuestionnaireResponseToObservation"
 /// name = "WhooleyQuestionnaireResponseToObservation"
-/// title = "PHQ-2/Whooley Q to O"
+/// title = "Whooley Q to O"
 /// status = "active"
 
 uses "http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse" alias QR as source
@@ -15,8 +15,7 @@ group WhooleyQuestionnaireResponseToObservation(source src : QR, target tgt : Ob
   src.authored as authored -> tgt.effective = authored "copyAuthoredToEffective";
   src.authored as authored -> tgt.issued = authored "copyAuthoredToIssued";
 
-  // LOINC 55757-9: closest available code for a PHQ-2 screening result.
-  // The Whooley Ja/Nein variant over the last month differs from the standard scored PHQ-2.
+  // LOINC 73832-8 identifies the adult depression screening assessment.
   src -> tgt.code = cc('http://loinc.org', '73832-8', 'Adult depression screening assessment') "setCode";
 
   src -> tgt.method = cc('http://snomed.info/sct', '87982008', 'Manual') "setManualMethod";
