@@ -4,7 +4,7 @@ Usage: #example
 Title: "BMI Questionnaire Response Example"
 Description: "Example of self-reported body height and weight used to calculate BMI."
 
-* questionnaire = Canonical(BmiQuestionnaire)
+* questionnaire = Canonical(BmiQuestionnaire|0.9.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-03-20T09:00:00Z"

@@ -37,6 +37,7 @@ sessions/wk); (2) via MuscleStrengtheningQuantityQuestionnaire and
 MuscleStrengtheningQuestionnaireResponseToObservation when a numeric quantity answer
 is preferred."""
 
+* version = "0.9.0"
 * insert QHpMuscleStrengtheningExercisesUnitsWeek
 * url       = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/EhisPaqMuscleStrengtheningQuestionnaire"
 * name      = "EhisPaqMuscleStrengtheningQuestionnaire"

@@ -41,7 +41,7 @@ dass der Server das meldet. Beim Build erscheint dafür eine Warnung (siehe unte
 | Feld | Bedeutung |
 |---|---|
 | `rules[].id` | Eindeutiger Name der Regel (erscheint im Log des Transform-Service). |
-| `rules[].match` | Wann die Regel gilt. Alle Felder müssen passen. `questionnaire` ist die kanonische URL des Fragebogens, eine angehängte Version (`…\|0.1.0`) wird ignoriert. Statt eines Strings ist auch eine **Liste** von URLs erlaubt (eine davon muss passen). |
+| `rules[].match` | Wann die Regel gilt. Alle Felder müssen passen. `questionnaire` ist die kanonische URL des Fragebogens, eine angehängte Version (`…\|0.9.0`, Fragebögen sind seit #72 einzeln versioniert) wird ignoriert; alle Versionen eines Fragebogens verwenden dieselben Maps. Versionsabhängige Maps erst bei der ersten inkompatiblen Änderung (#82). Statt eines Strings ist auch eine **Liste** von URLs erlaubt (eine davon muss passen). |
 | `rules[].maps` | Dateinamen der Maps (in diesem Ordner). **Alle** Maps der Regel werden ausgeführt, die erzeugten Observations zusammen gespeichert. |
 | `withoutMap` | Nur Dokumentation: Fragebögen, für die es bewusst (noch) keine Map gibt. Der Build wertet das Feld nicht aus. |
 

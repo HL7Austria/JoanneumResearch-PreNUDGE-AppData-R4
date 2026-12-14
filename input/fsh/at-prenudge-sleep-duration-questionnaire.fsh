@@ -2,6 +2,7 @@ Instance: SleepDurationQuestionnaire
 InstanceOf: AtPrenudgeQuestionnaire
 Usage: #definition
 
+* version = "0.9.0"
 * insert QHpSleepDuration
 * url = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/SleepDurationQuestionnaire"
 * name = "SleepDurationQuestionnaire"

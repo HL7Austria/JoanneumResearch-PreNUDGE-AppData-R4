@@ -6,7 +6,7 @@ Usage: #example
 Title: "Nutrition Sugar Salty Q - Daily Consumption Example"
 Description: "Example response for daily or multiple-times-daily consumption of sugary, fatty, and salty foods (DH6 = code#1)."
 
-* questionnaire = Canonical(NutritionSugarSaltyQuestionnaire)
+* questionnaire = Canonical(NutritionSugarSaltyQuestionnaire|0.9.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-06-01T09:15:00Z"
@@ -28,7 +28,7 @@ Usage: #example
 Title: "Nutrition Sugar Salty Q - Rare Consumption Example"
 Description: "Example response for less-than-once-weekly consumption of sugary, fatty, and salty foods (DH6 = code#4)."
 
-* questionnaire = Canonical(NutritionSugarSaltyQuestionnaire)
+* questionnaire = Canonical(NutritionSugarSaltyQuestionnaire|0.9.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-06-02T09:15:00Z"
@@ -50,7 +50,7 @@ Usage: #example
 Title: "Nutrition Sugar Salty Q - Not Stated Example"
 Description: "Example response using the universal ATHIS answer 'Keine Angabe'."
 
-* questionnaire = Canonical(NutritionSugarSaltyQuestionnaire)
+* questionnaire = Canonical(NutritionSugarSaltyQuestionnaire|0.9.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-06-03T09:15:00Z"

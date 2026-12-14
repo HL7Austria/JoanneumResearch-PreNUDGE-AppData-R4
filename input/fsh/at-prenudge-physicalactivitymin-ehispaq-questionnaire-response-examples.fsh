@@ -15,7 +15,7 @@ Q7 maps to physical-activity-questionnaire-example via the StructureMap."""
 * identifier[+]
   * system = "https://www.joanneum.at"
   * value  = "qr-pa-2026-03-24-001"
-* questionnaire = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/EhisPaqPhysicalActivityQuestionnaire"
+* questionnaire = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/EhisPaqPhysicalActivityQuestionnaire|0.9.0"
 * status        = #completed
 * subject       = Reference(Patient/example)
 * authored      = "2026-03-24T08:00:00+01:00"

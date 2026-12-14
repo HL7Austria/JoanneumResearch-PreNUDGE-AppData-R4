@@ -6,7 +6,7 @@ Usage: #example
 Title: "WHOQOL-BREF Q"
 Description: "Example of a completed WHOQOL-BREF QuestionnaireResponse including all 26 items and calculated scores."
 
-* questionnaire = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WhoQolBrefQuestionnaire"
+* questionnaire = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WhoQolBrefQuestionnaire|0.9.0"
 * status = #completed
 * authored = "2026-02-28T10:30:00Z"
 * subject = Reference(Patient/example)
