@@ -35,6 +35,7 @@ Instance: MuscleStrengtheningQuantityQuestionnaire
 InstanceOf: AtPrenudgeQuestionnaire
 Usage: #definition
 
+* version = "0.9.0"
 * insert QHpMuscleStrengtheningExercisesUnitsWeek
 * url = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/MuscleStrengtheningQuantityQuestionnaire"
 * name = "MuscleStrengtheningQuantityQuestionnaire"

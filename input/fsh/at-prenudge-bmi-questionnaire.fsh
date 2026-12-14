@@ -2,6 +2,7 @@ Instance: BmiQuestionnaire
 InstanceOf: AtPrenudgeQuestionnaire
 Usage: #definition
 
+* version = "0.9.0"
 * insert QHpBodyMassIndex
 * url = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/BmiQuestionnaire"
 * name = "BmiQuestionnaire"

@@ -4,7 +4,7 @@ Usage: #example
 Title: "Step Count Q - Normal Example"
 Description: "Example of a normal step count (8,432 steps per day)."
 
-* questionnaire = Canonical(StepCountQuantityQuestionnaire)
+* questionnaire = Canonical(StepCountQuantityQuestionnaire|0.9.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-02-28T20:00:00Z"
@@ -33,7 +33,7 @@ Usage: #example
 Title: "Step Count Q - High Example"
 Description: "Example of a high step count (133,519 steps per day)."
 
-* questionnaire = Canonical(StepCountQuantityQuestionnaire)
+* questionnaire = Canonical(StepCountQuantityQuestionnaire|0.9.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-03-01T20:00:00Z"

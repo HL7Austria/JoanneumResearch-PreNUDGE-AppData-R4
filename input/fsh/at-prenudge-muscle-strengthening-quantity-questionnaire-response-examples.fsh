@@ -11,7 +11,7 @@ Usage: #example
 Title: "Muscle Strengthening Sessions Q - Example Response"
 Description: "Example QuestionnaireResponse for MuscleStrengtheningQuantityQuestionnaire: respondent reports 3 muscle-strengthening exercise sessions per week."
 
-* questionnaire = Canonical(MuscleStrengtheningQuantityQuestionnaire)
+* questionnaire = Canonical(MuscleStrengtheningQuantityQuestionnaire|0.9.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-06-01T10:00:00+02:00"

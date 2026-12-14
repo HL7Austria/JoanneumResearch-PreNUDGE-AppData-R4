@@ -6,7 +6,7 @@ Usage: #example
 Title: "Education Q - ISCED 6–8 Higher Education Example"
 Description: "Example of a highest completed education questionnaire response using the grouped ISCED 6–8 category."
 
-* questionnaire = Canonical(EducationQuestionnaire)
+* questionnaire = Canonical(EducationQuestionnaire|0.9.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-03-20T09:00:00Z"
@@ -29,7 +29,7 @@ Usage: #example
 Title: "Education Q - ISCED 3 Example"
 Description: "Example of a highest completed education questionnaire response for AHS upper secondary education, in the ISCED 3 group."
 
-* questionnaire = Canonical(EducationQuestionnaire)
+* questionnaire = Canonical(EducationQuestionnaire|0.9.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-03-21T10:30:00Z"

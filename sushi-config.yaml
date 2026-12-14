@@ -59,6 +59,8 @@ pages:
     title: About
   downloads.md:
     title: Downloads
+  questionnaire-versions.md:
+    title: Questionnaire Versions
 #   implementation.xml:
 #   examples.xml:
 #     title: Examples Overview
@@ -87,6 +89,12 @@ pages:
 # │ input/includes. To use a provided input/includes/menu.xml file, delete the "menu"              │
 # │ property below.                                                                                │
 # ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+parameters:
+  # Questionnaires carry their own version (#72): the IG Publisher must not overwrite it.
+  # Resources without an explicit version still get the IG version.
+  apply-version: false
+  default-version: true
+
 # menu:
 #   Home: index.html
 #   Artifacts: artifacts.html

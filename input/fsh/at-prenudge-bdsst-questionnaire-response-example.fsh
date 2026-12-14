@@ -6,7 +6,7 @@ Usage: #example
 Title: "BDSST QuestionnaireResponse Example"
 Description: "Completed BDSST response. All ten items sum to 20."
 
-* questionnaire = Canonical(BdsstQuestionnaire)
+* questionnaire = Canonical(BdsstQuestionnaire|0.9.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-06-20T09:00:00Z"

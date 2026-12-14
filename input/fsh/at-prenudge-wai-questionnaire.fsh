@@ -5,6 +5,7 @@ Instance: WorkAbilityIndexQuestionnaire
 InstanceOf: AtPrenudgeQuestionnaire
 Usage: #definition
 
+* version = "0.9.0"
 * insert QHpWorkAbility
 * url = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WorkAbilityIndexQuestionnaire"
 * name = "WorkAbilityIndexQuestionnaire"

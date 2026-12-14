@@ -4,7 +4,7 @@ Usage: #example
 Title: "Blood Glucose Q - Normal Example"
 Description: "Example of a normal fasting blood glucose measurement (95 mg/dL)."
 
-* questionnaire = Canonical(BloodGlucoseQuestionnaire)
+* questionnaire = Canonical(BloodGlucoseQuestionnaire|0.9.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-02-28T07:31:00Z"
@@ -36,7 +36,7 @@ Usage: #example
 Title: "Blood Glucose Q - Elevated Example"
 Description: "Example of an elevated fasting blood glucose measurement (142 mg/dL), indicating diabetes mellitus."
 
-* questionnaire = Canonical(BloodGlucoseQuestionnaire)
+* questionnaire = Canonical(BloodGlucoseQuestionnaire|0.9.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-02-28T22:31:00Z"

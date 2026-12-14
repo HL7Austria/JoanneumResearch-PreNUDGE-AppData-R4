@@ -6,7 +6,7 @@ Usage: #example
 Title: "Whooley Q - Positive Screen Example (both Ja)"
 Description: "Example of a response to the Whooley Questions where both questions are answered 'Ja'. The derived Observation records a positive depression screen."
 
-* questionnaire = Canonical(WhooleyQuestionnaire)
+* questionnaire = Canonical(WhooleyQuestionnaire|0.9.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-04-15T10:00:00Z"
@@ -29,7 +29,7 @@ Usage: #example
 Title: "Whooley Q - Negative Screen Example (q1 Ja, q2 Nein)"
 Description: "Example of a response to the Whooley Questions where the first question is answered 'Ja' but the second is 'Nein'. The derived Observation records a negative depression screen."
 
-* questionnaire = Canonical(WhooleyQuestionnaire)
+* questionnaire = Canonical(WhooleyQuestionnaire|0.9.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-04-16T09:30:00Z"

@@ -15,3 +15,11 @@ Description: "This FHIR profile is defining the overall Questionnaire Response f
 
 * status = #completed
 * status ^short = "In PreNUDGE only completed QuestionnaireResponses are being accepted"
+
+* questionnaire ^short = "Canonical of the answered questionnaire with its version: url|version"
+* questionnaire obeys at-prenudge-qr-versioned
+
+Invariant: at-prenudge-qr-versioned
+Description: "questionnaire SHALL reference a specific version of the questionnaire (url|version)"
+* severity = #warning
+* expression = "$this.contains('|')"

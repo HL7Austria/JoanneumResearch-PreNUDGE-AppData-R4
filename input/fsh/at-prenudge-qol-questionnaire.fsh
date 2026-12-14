@@ -9,7 +9,7 @@ Usage: #definition
 * insert QHpQualityOfLifeScore
 * insert QHpSleepQuality
 * url = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WhoQolBrefQuestionnaire"
-* version = "1.0.0"
+* version = "0.9.0"
 * name = "AtPrenudgeQoLByWhoQolBref"
 * title = "WHOQOL-BREF Lebensstil Selbsteinschätzung"
 * status = #active

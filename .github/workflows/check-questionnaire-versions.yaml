@@ -1,0 +1,46 @@
+# Checks questionnaire versions (#72), see scripts/questionnaire_versions.py and
+# input/pagecontent/questionnaire-versions.md:
+# - every Questionnaire has a version, examples reference url|version;
+# - on pull requests: a Questionnaire whose content changed compared with the target
+#   branch must have a higher version.
+
+name: CheckQuestionnaireVersions
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+
+      - name: Install SUSHI
+        run: npm install -g fsh-sushi
+
+      - name: Build this branch with SUSHI
+        run: sushi build .
+
+      - name: Build the target branch with SUSHI
+        if: github.event_name == 'pull_request'
+        run: |
+          git worktree add base "origin/${GITHUB_BASE_REF}"
+          sushi build base
+
+      - name: Check questionnaire versions
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 scripts/questionnaire_versions.py check --base base/fsh-generated/resources
+          else
+            python3 scripts/questionnaire_versions.py check
+          fi

@@ -6,7 +6,7 @@ Usage: #example
 Title: "WAI Q - Example"
 Description: "Example of a short Work Ability Index questionnaire response."
 
-* questionnaire = Canonical(WorkAbilityIndexQuestionnaire)
+* questionnaire = Canonical(WorkAbilityIndexQuestionnaire|0.9.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-03-20T09:05:00Z"
