@@ -4,6 +4,7 @@ Id: at-prenudge-nutrition-fruitportions-observation
 Title: "AT PreNUDGE Observation Nutrition Fruit Portions"
 Description: "Records self-reported portions of fruit on a typical day, from item DH2 of the PreNUDGE minimal-set questionnaire adapted from ATHIS 2025. The questionnaire records this value for both daily and occasional consumers. Observation code: LOINC 80457-5 'Fruit servings 24 hour Estimated'."
 
+* insert HpFruitConsumption
 * code = http://loinc.org#80457-5 "Fruit servings 24 hour Estimated"
 * value[x] 0..1
 * value[x] only Quantity

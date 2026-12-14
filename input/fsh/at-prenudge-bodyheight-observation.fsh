@@ -6,6 +6,7 @@ Id: at-prenudge-bodyheight-observation
 Title: "AT PreNUDGE Observation Body Height"
 Description: "This FHIR profile defines a body height Observation based on the FHIR R4 Vital Signs body height concept. Body height is represented using LOINC 8302-2 and UCUM cm."
 
+* insert HpBodyMassIndex
 * category 1..*
 * category = $observation-category#vital-signs "Vital Signs"
 

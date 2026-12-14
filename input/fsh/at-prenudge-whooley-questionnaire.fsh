@@ -4,6 +4,7 @@ Instance: WhooleyQuestionnaire
 InstanceOf: AtPrenudgeQuestionnaire
 Usage: #definition
 
+* insert QHpSelfReportedEmotionalBurden
 * url = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WhooleyQuestionnaire"
 * name = "WhooleyQuestionnaire"
 * title = "Whooley Questions"

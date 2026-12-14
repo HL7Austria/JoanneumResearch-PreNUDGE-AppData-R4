@@ -6,6 +6,7 @@ Id: at-prenudge-bdsst-score-observation
 Title: "AT PreNUDGE Observation BDSST Score"
 Description: "BDSST score for self-reported daily stressors over the past 12 months. The server maps the sum of all ten items from the submitted QuestionnaireResponse to a score of 0–40. The individual answers are recorded in the source QuestionnaireResponse."
 
+* insert HpSelfReportedStress
 * code = $bdsstCodes#bdsst-total-score "BDSST total score"
 * value[x] 1..1
 * value[x] only Quantity

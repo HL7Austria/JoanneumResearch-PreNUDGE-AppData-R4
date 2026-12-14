@@ -7,6 +7,7 @@ Description: "APS-based profile for alcohol consumption in drinks per calendar d
 
 // -------------------------------------------------------------------------------------------------------------------
 // from PreNUDGE Observation profile, as multiple inheritance not possible in R4
+* insert HpAlcoholConsumptionFrequencyAndAmount
 * identifier 1..
 * identifier ^short = "Business Identifier for observation, at least one is assigned by the data provider"
 * identifier.system 1..

@@ -9,6 +9,7 @@ Questionnaire (EHIS-PAQ), equivalent to ATHIS PE2–PE3: number of days per week
 which the respondent walks for transport (Q2/PE2, integer 0–7) and the typical
 duration of that walking per day (Q3/PE3, coded using ATHIS group 9 answer set)."""
 
+* insert QHpWalkingStepsDay
 * url = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/StepCountEhisPaqQuestionnaire"
 * name = "StepCountEhisPaqQuestionnaire"
 * title = "EHIS-PAQ/ATHIS: Zu-Fuß-Gehen"

@@ -31,6 +31,7 @@ Description: "This FHIR profile defines the Sitting Hours Observation recording 
 // LOINC 87705-0 "Sedentary activity 24 hour"
 // Status TRIAL; best available LOINC code for wearable-derived daily
 // sitting/sedentary hours. See header comment for rationale.
+* insert HpSittingHoursPerDay
 * code = $loinc#87705-0 "Sedentary activity 24 hour"
 
 * value[x] 1..1

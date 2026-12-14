@@ -4,6 +4,7 @@ Id: at-prenudge-bloodglucose-observation
 Title: "AT PreNUDGE Observation Blood Glucose (only in mg/dL)"
 Description: "This FHIR profile is defining the Blood Glucose Observation. The blood glucose option only allows values between 0 and 999 mg/dL."
 
+* insert HpBloodGlucoseLevel
 * code = http://loinc.org#41653-7 "Glucose [Mass/volume] in Capillary blood by Glucometer"
 
 * value[x] 0..1

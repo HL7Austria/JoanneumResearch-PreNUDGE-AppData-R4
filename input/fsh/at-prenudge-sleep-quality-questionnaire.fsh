@@ -4,6 +4,7 @@ Instance: SleepQualityQuestionnaire
 InstanceOf: AtPrenudgeQuestionnaire
 Usage: #definition
 
+* insert QHpSleepQuality
 * url = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/SleepQualityQuestionnaire"
 * name = "SleepQualityQuestionnaire"
 * title = "Schlafqualität – Selbsteinschätzung (WHOQOL-BREF Q16)"

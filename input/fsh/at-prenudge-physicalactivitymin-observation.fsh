@@ -194,6 +194,7 @@ Example component combinations (not exhaustive):
   (g) moderate + vigorous + aggregateActivity + aggregateActivityWeighted — full wearable
       source reporting both aggregate flavors side by side"""
 
+* insert HpModerateVigorousEnduranceOrientedActivityMinutesWeek
 * obeys pa-panel-01
 * obeys pa-agg-01
 * obeys pa-agg-02

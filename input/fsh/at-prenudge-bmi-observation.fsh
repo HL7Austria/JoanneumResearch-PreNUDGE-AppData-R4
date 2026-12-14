@@ -6,6 +6,7 @@ Id: at-prenudge-bmi-observation
 Title: "AT PreNUDGE Observation Body Mass Index"
 Description: "Body Mass Index (BMI) calculated from self-reported body height and weight in a QuestionnaireResponse. The profile follows the FHIR R4 Vital Signs BMI concept and uses LOINC 39156-5 and UCUM kg/m2."
 
+* insert HpBodyMassIndex
 * category 1..*
 * category = $observation-category#vital-signs "Vital Signs"
 

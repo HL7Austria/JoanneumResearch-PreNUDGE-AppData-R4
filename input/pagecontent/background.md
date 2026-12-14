@@ -51,7 +51,17 @@ We will **focus** on:
 - Making the platform accessible for primary and secondary data use
 - Ensuring sustainable utilization
 
-The current standardized set of health indicators is as follows, the checkmark indicates that these indicators are already specified in this IG:
-[![aim](PreNUDGE_Health_Profile_FHIR_IG.png){: style="width: 100%"}](PreNUDGE_Health_Profile_FHIR_IG.png)
+The current standardized set of health indicators is maintained in the [**PreNUDGE Health Profile**](https://jr-health.github.io/prenudge-health-profile/); the indicators already specified in this IG are listed in the [overview on the home page](index.html).
+
+#### Health Profile categories and indicators
+
+The health indicators are maintained in the [**PreNUDGE Health Profile**](https://jr-health.github.io/prenudge-health-profile/), a catalogue of categories and indicators with medical metadata. The code systems below are generated from its machine-readable export [`health-profile.json`](https://github.com/jr-health/prenudge-health-profile/blob/main/health-profile.json); the code is the Health Profile key:
+
+- [Health Profile Categories](CodeSystem-prenudge-hp-category.html) (e.g. `anthropometry`, `sleep`)
+- [Health Profile Indicators](CodeSystem-prenudge-hp-observation.html) (e.g. `body-mass-index`, `sleep-quality`); the property `category` gives the category of each indicator.
+
+Every narrow observation profile and every questionnaire states its category and indicator in `useContext` (code `focus`), e.g. the BMI profile carries `anthropometry` and `body-mass-index`. A questionnaire that feeds several indicators (e.g. WHOQOL-BREF: quality of life score and sleep quality) carries all of them. Apps and portals can use these codes to group data; colour, icon and texts for display come from the Health Profile metadata, joined by the same key. The [overview on the home page](index.html) lists all assignments.
+
+The code systems and the assignments are generated and checked against the Health Profile by `scripts/health_profile_mapping.py`. The broad standardized profiles (other quantities / other not quantities) carry no fixed assignment.
 
 For more, see [https://prenudge.at](https://prenudge.at).

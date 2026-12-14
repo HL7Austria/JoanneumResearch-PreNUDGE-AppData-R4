@@ -12,6 +12,7 @@ activity in leisure time (Q6/PE6: days per week, Q7/PE7: total duration per week
 Q7 is mapped to Observation via PhysicalActivityMinutesQtoO;
 Q4–Q6 are captured only."""
 
+* insert QHpModerateVigorousEnduranceOrientedActivityMinutesWeek
 * url       = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/EhisPaqPhysicalActivityQuestionnaire"
 * name      = "EhisPaqPhysicalActivityQuestionnaire"
 * title     = "EHIS-PAQ/ATHIS: Körperliche Aktivität"

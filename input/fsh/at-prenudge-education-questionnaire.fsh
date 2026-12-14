@@ -4,6 +4,7 @@ Instance: EducationQuestionnaire
 InstanceOf: AtPrenudgeQuestionnaire
 Usage: #definition
 
+* insert QHpEducationLevelIsced
 * url = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/EducationQuestionnaire"
 * name = "EducationQuestionnaire"
 * title = "Höchster abgeschlossener Bildungsabschluss"
