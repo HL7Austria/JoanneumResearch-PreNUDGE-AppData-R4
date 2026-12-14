@@ -6,6 +6,7 @@ Description: "This FHIR profile is defining the current smoking status observati
 
 // -------------------------------------------------------------------------------------------------------------------
 // from PreNUDGE Observation profile, as multiple inheritance not possible in R4
+* insert HpSmokingStatus
 * identifier 1..
 * identifier ^short = "Business Identifier for observation, at least one is assigned by the data provider"
 * identifier.system 1..

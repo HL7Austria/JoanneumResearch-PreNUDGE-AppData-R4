@@ -4,6 +4,7 @@ Instance: SmokingStatusQuestionnaire
 InstanceOf: AtPrenudgeQuestionnaire
 Usage: #definition
 
+* insert QHpSmokingStatus
 * url = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/SmokingStatusQuestionnaire"
 * name = "SmokingStatusQuestionnaire"
 * title = "Rauchstatus und Nikotinkonsum"

@@ -5,6 +5,7 @@ Instance: WorkAbilityIndexQuestionnaire
 InstanceOf: AtPrenudgeQuestionnaire
 Usage: #definition
 
+* insert QHpWorkAbility
 * url = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WorkAbilityIndexQuestionnaire"
 * name = "WorkAbilityIndexQuestionnaire"
 * title = "Arbeitsfähigkeit (WAI Kurzmodul)"

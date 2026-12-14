@@ -4,6 +4,8 @@ Instance: NutritionFruitVegetableQuestionnaire
 InstanceOf: AtPrenudgeQuestionnaire
 Usage: #definition
 
+* insert QHpFruitConsumption
+* insert QHpVegetableConsumption
 * url = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/NutritionFruitVegetableQuestionnaire"
 * name = "NutritionFruitVegetableQuestionnaire"
 * title = "Portionen Obst und Gemüse pro Tag"

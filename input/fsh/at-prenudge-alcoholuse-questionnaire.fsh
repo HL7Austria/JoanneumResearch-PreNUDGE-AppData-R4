@@ -4,6 +4,7 @@ Instance: AlcoholUseQuestionnaire
 InstanceOf: AtPrenudgeQuestionnaire
 Usage: #definition
 
+* insert QHpAlcoholConsumptionFrequencyAndAmount
 * url = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/AlcoholUseQuestionnaire"
 * name = "AlcoholUseQuestionnaire"
 * title = "Alkoholkonsum im letzten Jahr"

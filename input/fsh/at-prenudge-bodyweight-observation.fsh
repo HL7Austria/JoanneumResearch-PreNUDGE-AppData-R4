@@ -6,6 +6,7 @@ Id: at-prenudge-bodyweight-observation
 Title: "AT PreNUDGE Observation Body Weight"
 Description: "This FHIR profile defines a body weight Observation based on the FHIR R4 Vital Signs body weight concept. Body weight is represented using LOINC 29463-7 and UCUM kg."
 
+* insert HpBodyMassIndex
 * category 1..*
 * category = $observation-category#vital-signs "Vital Signs"
 

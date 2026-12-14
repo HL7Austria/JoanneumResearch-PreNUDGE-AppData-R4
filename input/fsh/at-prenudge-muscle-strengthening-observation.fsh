@@ -29,6 +29,7 @@ Description: "This FHIR profile defines the Muscle Strengthening Sessions Observ
 
 // LOINC 82291-6 "Frequency of muscle-strengthening physical activity"
 // Active; unit /wk; Physical Activity panel 82287-4. See header comment.
+* insert HpMuscleStrengtheningExercisesUnitsWeek
 * code = http://loinc.org#82291-6 "Frequency of muscle-strengthening physical activity"
 
 * value[x] 0..1

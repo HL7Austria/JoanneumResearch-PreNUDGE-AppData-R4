@@ -10,31 +10,17 @@ For more, see [Background](background.html).
 
 This Implementation Guide (IG) explains how application providers can use the **PreNUDGE FHIR API** to deliver **health indicators**.
 
-We focus on narrow standardization of the following **PreNUDGE measurements**:
-- **Physical Activity**: 
-    - Minutes of moderate and vigorous/intense physical activity (per week) (from [**EHIS-PAQ Q4–Q7 / ATHIS PE4–PE7 questionnaire**](Questionnaire-EhisPaqPhysicalActivityQuestionnaire.html) and (from a wearable device) as an [**observation**](StructureDefinition-at-prenudge-physical-activity-minutes-observation.html))
-    - Walking (steps/day)
-        - Walking for transport: frequency (days per week) and duration on a typical day, reported via the [**EHIS-PAQ Q2–Q3 / ATHIS PE2–PE3 questionnaire**](Questionnaire-StepCountEhisPaqQuestionnaire.html).
-        - Daily step count: entered via the [**quantity questionnaire**](Questionnaire-StepCountQuantityQuestionnaire.html) or measured by a wearable and recorded as a [**step count observation**](StructureDefinition-at-prenudge-stepcount-observation.html).
-    - Number of muscle-strengthening exercise sessions (per week) (from [**EHIS-PAQ Q8 / ATHIS PE8 questionnaire**](Questionnaire-EhisPaqMuscleStrengtheningQuestionnaire.html), [**quantity questionnaire**](Questionnaire-MuscleStrengtheningQuantityQuestionnaire.html) and (from a wearable device) as an [**observation**](StructureDefinition-at-prenudge-muscle-strengthening-observation.html))
-    - Sitting hours (per day) (from [**EHIS-PAQ Q9 / ATHIS PE9 questionnaire**](Questionnaire-EhisPaqSittingHoursQuestionnaire.html) and (from wearable device) as an [**observation**](StructureDefinition-at-prenudge-sitting-hours-observation.html))
-- **Alcohol**: drinking frequency over the previous 12 months and number of drinks on a typical drinking day (both from the same [**questionnaire**](Questionnaire-AlcoholUseQuestionnaire.html), with the estimated average number of alcoholic drinks per calendar day over that period derived from both answers and recorded as an [**observation**](StructureDefinition-at-prenudge-alcoholuse-observation.html))
-- **Quality of life** (from a [**questionnaire**](Questionnaire-WhoQolBrefQuestionnaire.html) with a calculated [**score as an observation**](StructureDefinition-at-prenudge-whoqol-bref-score-observation.html))
-- **Smoking**: Current smoking/tobacco use status (from a [**questionnaire**](Questionnaire-SmokingStatusQuestionnaire.html) and from an [**observation IPS style**](StructureDefinition-at-prenudge-smokingstatus-observation.html))
-- **Sleep** duration and quality 
-  - Duration - from [**questionnaire**](Questionnaire-SleepDurationQuestionnaire.html) or as an [**observation**](StructureDefinition-at-prenudge-sleep-duration-observation.html)
-  - Self-assessment of sleep quality – satisfaction with sleep in the past two weeks, collected via question 16 of the [**WHOQOL-BREF questionnaire**](Questionnaire-WhoQolBrefQuestionnaire.html) or the [**standalone sleep questionnaire**](Questionnaire-SleepQualityQuestionnaire.html) and reported as an [**observation**](StructureDefinition-at-prenudge-sleep-quality-observation.html).
-- Sociodemographic Data: **Highest completed education** (ISCED level) (from a [**questionnaire**](Questionnaire-EducationQuestionnaire.html) and from an [**observation**](StructureDefinition-at-prenudge-education-observation.html))
-- **Workability** 
-  - Work Ability Index (WAI) - [**questionnaire**](Questionnaire-WorkAbilityIndexQuestionnaire.html) only
-- Anthropometry: **Body Mass Index** (BMI) in kg/m² (calculated by a StructureMap from height and weight in the [**questionnaire**](Questionnaire-BmiQuestionnaire.html) and recorded as an [**observation**](StructureDefinition-at-prenudge-bmi-observation.html))
-- Psychosocial Factors: 
-  - **Self-reported emotional burden** (Whooley Questions) (from a [**questionnaire**](Questionnaire-WhooleyQuestionnaire.html), result mapped to an [**observation**](StructureDefinition-at-prenudge-whooley-observation.html))
-  - **Self-reported stress** (Brief Daily Stressors Screening Tool, BDSST) - daily stressors in the past 12 months, recorded in a [**questionnaire**](Questionnaire-BdsstQuestionnaire.html) and mapped to a [**score observation**](StructureDefinition-at-prenudge-bdsst-score-observation.html).
-- **Nutrition**: 
-    - Portions of fruit and vegetables on a typical day from a [**questionnaire**](Questionnaire-NutritionFruitVegetableQuestionnaire.html) and as a [**fruit portions observation**](StructureDefinition-at-prenudge-nutrition-fruitportions-observation.html) and a [**vegetable portions observation**](StructureDefinition-at-prenudge-nutrition-vegetableportions-observation.html)
-    - Consumption frequency of fatty, sugary and salty foods and energy-dense drinks in a typical week, collected with a [**questionnaire**](Questionnaire-NutritionSugarSaltyQuestionnaire.html) and reported as a categorical [**observation**](StructureDefinition-at-prenudge-nutrition-sugarsalty-observation.html). 
-- _For Demo Purposes: **Blood glucose** in mg/dL (from a [**questionnaire**](Questionnaire-BloodGlucoseQuestionnaire.html) and from a [**device as an observation**](StructureDefinition-at-prenudge-bloodglucose-observation.html))_
+We focus on narrow standardization of the following **PreNUDGE measurements**. Categories and indicators are those of the PreNUDGE Health Profile (see [Health Profile categories and indicators](background.html#health-profile-categories-and-indicators)); the table is generated from the `useContext` of the profiles and questionnaires and from the StructureMap rules.
+
+{% include health-profile-overview.md %}
+
+Notes on the table:
+- **Wearables and devices:** physical activity minutes, step count, muscle-strengthening sessions, sitting hours, sleep duration and blood glucose can also be sent directly as an observation (without a questionnaire).
+- **Physical activity:** the EHIS-PAQ questionnaires follow EHIS-PAQ / ATHIS: Q2–Q3 (walking for transport), Q4–Q7 (endurance activity), Q8 (muscle strengthening), Q9 (sitting).
+- **Alcohol:** the observation is the estimated average number of drinks per calendar day, derived from drinking frequency (previous 12 months) and drinks on a typical drinking day.
+- **Sleep quality:** from question 16 of WHOQOL-BREF or from the standalone sleep quality questionnaire.
+- **Work ability:** Work Ability Index (WAI), questionnaire only.
+- **Blood glucose:** for demo purposes.
 
 For viewing the full questionnaires use tools like [lhcforms](https://lhcfhirtools.nlm.nih.gov/lhcforms).
 

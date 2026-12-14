@@ -37,6 +37,7 @@ minutes 0–60). Mapped to AtPrenudgeObservationSittingHours via
 SittingHoursQuestionnaireResponseToObservation (hours + minutes/60 → valueQuantity
 in h)."""
 
+* insert QHpSittingHoursPerDay
 * url       = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/EhisPaqSittingHoursQuestionnaire"
 * name      = "EhisPaqSittingHoursQuestionnaire"
 * title     = "EHIS-PAQ Q9 / ATHIS PE9: Sitzen und Ruhen"

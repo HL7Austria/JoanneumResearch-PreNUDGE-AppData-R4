@@ -2,6 +2,7 @@ Instance: SleepDurationQuestionnaire
 InstanceOf: AtPrenudgeQuestionnaire
 Usage: #definition
 
+* insert QHpSleepDuration
 * url = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/SleepDurationQuestionnaire"
 * name = "SleepDurationQuestionnaire"
 * title = "Durchschnittliche Schlafdauer pro Nacht"

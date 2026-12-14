@@ -13,6 +13,7 @@ Instance: BdsstQuestionnaire
 InstanceOf: AtPrenudgeQuestionnaire
 Usage: #definition
 
+* insert QHpSelfReportedStress
 * url = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/BdsstQuestionnaire"
 * name = "BdsstQuestionnaire"
 * title = "Brief Daily Stressors Screening Tool (BDSST)"

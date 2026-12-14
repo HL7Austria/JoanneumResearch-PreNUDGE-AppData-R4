@@ -4,6 +4,7 @@ Instance: NutritionSugarSaltyQuestionnaire
 InstanceOf: AtPrenudgeQuestionnaire
 Usage: #definition
 
+* insert QHpSugarySaltyFoodsPortionsWeek
 * url = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/NutritionSugarSaltyQuestionnaire"
 * name = "NutritionSugarSaltyQuestionnaire"
 * title = "Konsumhäufigkeit fett-, zucker- und salzreicher Lebensmittel und energiereicher Getränke"
