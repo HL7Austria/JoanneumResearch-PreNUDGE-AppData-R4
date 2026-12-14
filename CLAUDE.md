@@ -76,6 +76,25 @@ Follow the [HL7 Austria Contribution Guide](https://github.com/HL7Austria/.githu
 - **Ballot-derived issues** require a decision comment with Motion, Change Type, Ballot Weight code, and vote tally
 - Discussions happen on the [Zulip TC-Austria channel](https://chat.fhir.org/#narrow/stream/179290-Austria) or TC FHIR conference calls
 
+### Issue and PR workflow (JR team)
+
+- **Every change has an IG issue.** If a change has none (e.g. it was driven by a Gitea ticket in prenudge-doc), create an IG issue in English first. Then reference the Gitea ticket as `Related:` in the issue and the commit body.
+- **Branches:** `develop` is the integration branch. `main` is only for releases/ballots, via a PR from `develop`. CI-only fixes may go directly to `main`.
+- **PRs target `develop`.** `Closes #x` does not auto-close issues on non-default branches. Close the issues manually after the merge, with a short comment that names the PR.
+- **Small documentation or config changes** by the maintainer may be pushed directly to `develop`, but they still need an issue number in the commit message.
+- **Review checklist:**
+  1. Check against the metadata in `prenudge-health-profile`; the metadata is authoritative.
+  2. Check the open issues in `jr-health/prenudge-health-profile`.
+  3. Merge `develop` into the PR branch, push fixes to the PR branch, then merge with `gh pr merge N --merge`.
+- **Local verification before merge** (do not wait for GitHub CI):
+  - Text-only change: SUSHI.
+  - Map touched: also MaLaC-HD, and regenerate the affected `validations/*.json`.
+  - Profile, example or code change: also IG Publisher 3.0.11 with tx. Compare the QA error count with the previous build.
+  - State in the PR which check ran.
+- **Health-profile JSONs:** decisions go into HP issues, never into the JSON files. An empty `discussion` field means "settled".
+- **Log:** record every issue and PR action in `doc/commented-issues.md`, newest first. Keep its partner summary ("Zusammenfassung für die Partner") up to date. The file is not committed.
+- **Remote branches:** delete them after the merge (`git push origin --delete <branch>`).
+
 ## Links and Tools
 
 GitHub: <https://github.com/HL7Austria/JoanneumResearch-PreNUDGE-AppData-R4>. Claude Code skills that help here: `/code-review` before merging, `/security-review` before pushing sensitive data-handling changes, `/simplify` after a feature works.
