@@ -9,12 +9,14 @@ Usage: #definition
 * insert QHpQualityOfLifeScore
 * insert QHpSleepQuality
 * url = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WhoQolBrefQuestionnaire"
-* version = "0.9.0"
+* version = "0.9.1"
 * name = "AtPrenudgeQoLByWhoQolBref"
 * title = "WHOQOL-BREF Lebensstil Selbsteinschätzung"
 * status = #active
 * experimental = false
-* description = "The WHOQOL-BREF is a 26-item instrument for assessing subjective quality of life in four domains: physical, psychological, social relationships, and environment. Developed by the WHO."
+* description = "The WHOQOL-BREF is a 26-item instrument for assessing subjective quality of life in four domains: physical, psychological, social relationships, and environment. Developed by the WHO.
+
+**Deviation from the WHO scoring (PreNUDGE):** all 26 items are required. The WHO rules for missing answers are therefore not applied: a domain score is calculated from all items of the domain, not from the answered items only if a minimum is reached (physical health 6 of 7, psychological 5 of 6, social relationships 2 of 3, environment 6 of 8), and the rule that at least 21 of 26 items must be answered does not apply (WHO scoring syntax WHOQOL-BREF.SPS, https://www.who.int/tools/whoqol/whoqol-bref). The general score on 0–100 is a PreNUDGE extension. See [#89](https://github.com/HL7Austria/JoanneumResearch-PreNUDGE-AppData-R4/issues/89)."
 * purpose = "Assessment of subjective quality of life in the general population and in patients."
 * copyright = "© World Health Organization. Usage with permission from WHO."
 * subjectType = #Patient
