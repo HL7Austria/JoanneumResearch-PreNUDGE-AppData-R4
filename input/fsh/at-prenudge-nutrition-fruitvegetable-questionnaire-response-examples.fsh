@@ -6,7 +6,7 @@ Usage: #example
 Title: "Nutrition Fruit & Veg Q - Daily Eater Example"
 Description: "Example response for a daily fruit and vegetable eater: fruit daily (DH1), 3 portions of fruit (DH2), vegetables daily (DH3), 2 portions of vegetables (DH4)."
 
-* questionnaire = Canonical(NutritionFruitVegetableQuestionnaire|0.9.0)
+* questionnaire = Canonical(NutritionFruitVegetableQuestionnaire|0.10.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-06-01T09:00:00Z"
@@ -55,7 +55,7 @@ Usage: #example
 Title: "Nutrition Fruit & Veg Q - Non-Daily Eater Example"
 Description: "Example response for a non-daily consumer: 2 fruit portions and 3 vegetable portions reported for a typical day."
 
-* questionnaire = Canonical(NutritionFruitVegetableQuestionnaire|0.9.0)
+* questionnaire = Canonical(NutritionFruitVegetableQuestionnaire|0.10.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-06-02T09:00:00Z"
@@ -96,7 +96,7 @@ Usage: #example
 Title: "Nutrition Fruit & Veg Q - ATHIS Metadata Answers Example"
 Description: "Example response using 'Weiß nicht' for fruit frequency and 'Keine Angabe' for vegetable frequency."
 
-* questionnaire = Canonical(NutritionFruitVegetableQuestionnaire|0.9.0)
+* questionnaire = Canonical(NutritionFruitVegetableQuestionnaire|0.10.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-06-03T09:00:00Z"
