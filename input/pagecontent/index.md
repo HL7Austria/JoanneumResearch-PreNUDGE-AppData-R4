@@ -8,7 +8,7 @@ For more, see [Background](background.html).
 
 ### PreNUDGE FHIR® IG for Data Provider / Data from Apps
 
-This Implementation Guide (IG) explains how application providers can use the **PreNUDGE FHIR API** to deliver **health indicators**.
+This Implementation Guide (IG) explains how application providers can use the **PreNUDGE FHIR API** to deliver **health indicators**. What changed in each release is listed in the [Change Log](changes.html).
 
 We focus on narrow standardization of the following **PreNUDGE measurements**. Categories and indicators are those of the PreNUDGE Health Profile (see [Health Profile categories and indicators](background.html#health-profile-categories-and-indicators)); the table is generated from the `useContext` of the profiles and questionnaires and from the StructureMap rules.
 
