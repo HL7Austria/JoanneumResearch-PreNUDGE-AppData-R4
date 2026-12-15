@@ -19,5 +19,5 @@ Description: "Records self-reported portions of vegetables or salad on a typical
 
 Invariant: nutrition-vegetable-portions-range
 Severity: #error
-Description: "Vegetable portions per day must be between 1 and 99."
-Expression: "value.empty() or (value.ofType(Quantity).value >= 1 and value.ofType(Quantity).value <= 99)"
+Description: "Vegetable portions per day must be between 0 and 99."
+Expression: "value.empty() or (value.ofType(Quantity).value >= 0 and value.ofType(Quantity).value <= 99)"

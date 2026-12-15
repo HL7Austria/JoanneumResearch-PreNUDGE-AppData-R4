@@ -4,7 +4,7 @@ Instance: NutritionFruitVegetableQuestionnaire
 InstanceOf: AtPrenudgeQuestionnaire
 Usage: #definition
 
-* version = "0.9.0"
+* version = "0.10.0"
 * insert QHpFruitConsumption
 * insert QHpVegetableConsumption
 * url = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/NutritionFruitVegetableQuestionnaire"
@@ -58,7 +58,7 @@ Usage: #definition
   * enableBehavior = #any
   * extension[+]
     * url = "http://hl7.org/fhir/StructureDefinition/minValue"
-    * valueInteger = 1
+    * valueInteger = 0
   * extension[+]
     * url = "http://hl7.org/fhir/StructureDefinition/maxValue"
     * valueInteger = 99
@@ -110,7 +110,7 @@ Usage: #definition
   * enableBehavior = #any
   * extension[+]
     * url = "http://hl7.org/fhir/StructureDefinition/minValue"
-    * valueInteger = 1
+    * valueInteger = 0
   * extension[+]
     * url = "http://hl7.org/fhir/StructureDefinition/maxValue"
     * valueInteger = 99
