@@ -1,0 +1,97 @@
+# Removes branch previews of this IG from HL7Austria/hl7austria.github.io (branch pages)
+# whose branch no longer exists. Every PR build deploys a folder
+# r4-JoanneumResearch-PreNUDGE-AppData-<branch> (about 200 MB); without cleanup the
+# Pages site exceeds the 10 GB limit of GitHub Pages and no deployment succeeds (#80).
+#
+# Runs when a branch is deleted and manually (workflow_dispatch, dry run by default).
+# Must be on the default branch (main) to be triggered.
+
+name: CleanupPages
+
+on:
+  delete:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only list the folders that would be removed"
+        type: boolean
+        default: true
+
+concurrency:
+  group: cleanup-pages
+  cancel-in-progress: false
+
+env:
+  PAGES_REPO: HL7Austria/hl7austria.github.io
+  PAGES_BRANCH: pages
+  PREFIX: r4-JoanneumResearch-PreNUDGE-AppData-
+  # Always kept, even if the branch should be missing: these names, and every
+  # ballot preview (folder name after the prefix starts with "ballot").
+  KEEP: "main develop"
+
+jobs:
+  cleanup:
+    if: github.event_name == 'workflow_dispatch' || github.event.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Remove stale branch previews
+        env:
+          TOKEN: ${{ secrets.ROBO_OLIVER }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+          GIT_NO_LAZY_FETCH: "1"
+        run: |
+          set -euo pipefail
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Existing branches of this repository.
+          git ls-remote --heads "https://github.com/${GITHUB_REPOSITORY}.git" \
+            | sed 's#.*refs/heads/##' | sort > branches.txt
+          echo "Branches: $(tr '\n' ' ' < branches.txt)"
+
+          for attempt in 1 2 3; do
+            rm -rf pages
+            # Trees only, no file contents, last commit only: a few MB instead of 10 GB.
+            git clone --quiet --filter=blob:none --no-checkout --depth 1 --branch "$PAGES_BRANCH" \
+              "https://x-access-token:${TOKEN}@github.com/${PAGES_REPO}.git" pages
+            cd pages
+            git read-tree HEAD
+
+            stale=()
+            while IFS= read -r dir; do
+              name="${dir#"$PREFIX"}"
+              if grep -qxF -- "$name" ../branches.txt || [[ " $KEEP " == *" $name "* ]] || [[ "$name" == ballot* ]]; then
+                echo "keep    $dir"
+              else
+                stale+=("$dir")
+              fi
+            done < <(git ls-tree -d --name-only HEAD | grep "^${PREFIX}" || true)
+
+            if [ ${#stale[@]} -eq 0 ]; then
+              echo "Nothing to remove."
+              exit 0
+            fi
+            printf 'remove  %s\n' "${stale[@]}"
+            if [ "$DRY_RUN" = "true" ]; then
+              echo "Dry run: nothing removed."
+              exit 0
+            fi
+
+            for dir in "${stale[@]}"; do
+              git ls-files -z -- "$dir/" | git update-index -z --force-remove --stdin
+            done
+            # Plumbing only: "git commit" would try to fetch file contents.
+            tree=$(git write-tree --missing-ok)
+            commit=$(printf 'cleanup: remove %s stale branch previews of %s\n\n%s\n' \
+              "${#stale[@]}" "$GITHUB_REPOSITORY" "$(printf '%s\n' "${stale[@]}")" \
+              | git commit-tree "$tree" -p HEAD)
+            if git push --quiet origin "${commit}:refs/heads/${PAGES_BRANCH}"; then
+              echo "Removed ${#stale[@]} folders."
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt), retrying with the current state."
+            cd ..
+            sleep $((attempt * 20))
+          done
+          echo "::error::Push failed three times."
+          exit 1
