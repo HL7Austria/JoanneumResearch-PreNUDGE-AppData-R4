@@ -30,4 +30,5 @@ The build checks that a questionnaire whose content changed has a higher version
 
 | Date | Questionnaire | Version | Change |
 |---|---|---|---|
+| 2026-12-15 | WhoQolBrefQuestionnaire | 0.9.1 | Description: deviation from the WHO scoring, all 26 items required, no minimum-items rules ([#89](https://github.com/HL7Austria/JoanneumResearch-PreNUDGE-AppData-R4/issues/89)). |
 | 2026-12-15 | all | 0.9.0 | Start of questionnaire versioning ([#72](https://github.com/HL7Austria/JoanneumResearch-PreNUDGE-AppData-R4/issues/72)). WHOQOL-BREF was previously labelled 1.0.0 but published as 0.1.0. |

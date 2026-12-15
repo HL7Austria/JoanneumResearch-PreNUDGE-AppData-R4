@@ -20,4 +20,4 @@
 | [SleepQualityQuestionnaire](Questionnaire-SleepQualityQuestionnaire.html) | Schlafqualität – Selbsteinschätzung (WHOQOL-BREF Q16) | 0.9.0 | <code>https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/SleepQualityQuestionnaire&#124;0.9.0</code> |
 | [StepCountQuantityQuestionnaire](Questionnaire-StepCountQuantityQuestionnaire.html) | Schrittzahl am heutigen Tag | 0.9.0 | <code>https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/StepCountQuantityQuestionnaire&#124;0.9.0</code> |
 | [WhooleyQuestionnaire](Questionnaire-WhooleyQuestionnaire.html) | Whooley Questions | 0.9.0 | <code>https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WhooleyQuestionnaire&#124;0.9.0</code> |
-| [WhoQolBrefQuestionnaire](Questionnaire-WhoQolBrefQuestionnaire.html) | WHOQOL-BREF Lebensstil Selbsteinschätzung | 0.9.0 | <code>https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WhoQolBrefQuestionnaire&#124;0.9.0</code> |
+| [WhoQolBrefQuestionnaire](Questionnaire-WhoQolBrefQuestionnaire.html) | WHOQOL-BREF Lebensstil Selbsteinschätzung | 0.9.1 | <code>https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WhoQolBrefQuestionnaire&#124;0.9.1</code> |
