@@ -31,3 +31,5 @@ The build checks that a questionnaire whose content changed has a higher version
 | Date | Questionnaire | Version | Change |
 |---|---|---|---|
 | 2026-12-15 | all | 0.9.0 | Start of questionnaire versioning ([#72](https://github.com/HL7Austria/JoanneumResearch-PreNUDGE-AppData-R4/issues/72)). WHOQOL-BREF was previously labelled 1.0.0 but published as 0.1.0. |
+| 2026-12-15 | [NutritionSugarSaltyQuestionnaire](Questionnaire-NutritionSugarSaltyQuestionnaire.html) | 0.9.1 | Update the display text for the combined food and drink frequency question ([Health Profile #9](https://github.com/jr-health/prenudge-health-profile/issues/9)). |
+| 2026-12-15 | [NutritionFruitVegetableQuestionnaire](Questionnaire-NutritionFruitVegetableQuestionnaire.html) | 0.10.0 | Allow 0 portions in DH2 and DH4 ([Health Profile #10](https://github.com/jr-health/prenudge-health-profile/issues/10)). |
