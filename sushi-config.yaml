@@ -9,7 +9,7 @@ name: PreNUDGE-Appdata-R4
 title: PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4)
 description: The FHIR® implementation guide for the delivery of data from apps and other providers to the PreNUDGE platform. Authored by the PreNUDGE platform provider.
 status: draft # draft | active | retired | unknown
-version: 0.1.0
+version: 0.1.1
 fhirVersion: 4.0.1 # https://www.hl7.org/fhir/valueset-FHIR-version.html
 copyrightYear: 2026+
 releaseLabel: ci-build
@@ -59,6 +59,10 @@ pages:
     title: About
   downloads.md:
     title: Downloads
+  questionnaire-versions.md:
+    title: Questionnaire Versions
+  changes.md:
+    title: Change Log
 #   implementation.xml:
 #   examples.xml:
 #     title: Examples Overview
@@ -87,6 +91,12 @@ pages:
 # │ input/includes. To use a provided input/includes/menu.xml file, delete the "menu"              │
 # │ property below.                                                                                │
 # ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+parameters:
+  # Questionnaires carry their own version (#72): the IG Publisher must not overwrite it.
+  # Resources without an explicit version still get the IG version.
+  apply-version: false
+  default-version: true
+
 # menu:
 #   Home: index.html
 #   Artifacts: artifacts.html

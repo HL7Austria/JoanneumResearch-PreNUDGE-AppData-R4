@@ -5,7 +5,7 @@ InstanceOf: AtPrenudgeQuestionnaireResponse
 Title: "Smoking Status Q ATHIS - Current Daily Tobacco Smoker Example"
 Usage: #example
 Description: "Example of an ATHIS-based smoking status questionnaire response for a current daily tobacco smoker. The derived observation maps SK1 daily to SNOMED CT 449868002."
-* questionnaire = Canonical(SmokingStatusQuestionnaire)
+* questionnaire = Canonical(SmokingStatusQuestionnaire|0.9.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-03-10T08:00:00Z"
@@ -37,7 +37,7 @@ InstanceOf: AtPrenudgeQuestionnaireResponse
 Title: "Smoking Status Q ATHIS - Former Tobacco Smoker Example"
 Usage: #example
 Description: "Example of an ATHIS-based smoking status questionnaire response for a former tobacco smoker. The derived observation maps SK1 no and past tobacco smoking to SNOMED CT 8517006."
-* questionnaire = Canonical(SmokingStatusQuestionnaire)
+* questionnaire = Canonical(SmokingStatusQuestionnaire|0.9.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-03-11T08:00:00Z"
@@ -72,7 +72,7 @@ InstanceOf: AtPrenudgeQuestionnaireResponse
 Title: "Smoking Status Q ATHIS - Never Tobacco Smoker Example"
 Usage: #example
 Description: "Example of an ATHIS-based smoking status questionnaire response for a person who never smoked tobacco. The derived observation maps SK1 no and past tobacco smoking no to SNOMED CT 266919005."
-* questionnaire = Canonical(SmokingStatusQuestionnaire)
+* questionnaire = Canonical(SmokingStatusQuestionnaire|0.9.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-03-12T08:00:00Z"
@@ -102,7 +102,7 @@ Title: "Smoking Status Q ATHIS - Not Stated Example"
 Usage: #example
 Description: "Example of an ATHIS-based smoking status questionnaire response where the respondent declined to answer the current tobacco smoking question. The derived observation uses dataAbsentReason asked-declined."
 
-* questionnaire = Canonical(SmokingStatusQuestionnaire)
+* questionnaire = Canonical(SmokingStatusQuestionnaire|0.9.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-03-13T08:00:00Z"

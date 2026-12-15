@@ -2,6 +2,12 @@
 
 Projekt - https://prenudge.at/
                                                    
+## Entwicklungs- und Release-Ablauf
+
+1. Für jede Änderung wird ein Branch von `develop` erstellt und ein Pull Request nach `develop` geöffnet. Nach der Prüfung und erfolgreichem IG-Build wird der Pull Request gemergt.
+2. Wenn alle geplanten Änderungen erfolgreich gemergt wurden, wird die IG-Version in `sushi-config.yaml` erhöht und der geprüfte Release-Stand per Pull Request nach `main` gemergt.
+3. Der Release-Commit auf `main` wird mit der IG-Version getaggt, das IG-Paket gebaut, archiviert und auf dem FHIR-Server installiert. Anschließend wird Validierung mit Beispielressourcen geprüft.
+
 ## Sushi
 
 ### Dokumentation

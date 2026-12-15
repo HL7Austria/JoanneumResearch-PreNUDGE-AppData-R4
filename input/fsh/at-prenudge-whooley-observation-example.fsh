@@ -1,6 +1,6 @@
 Alias: $sct = http://snomed.info/sct
 
-// Whooley (PHQ-2 Ja/Nein-Version) Observation example — mapped from whooley-response-positive-example.
+// Whooley Observation example — mapped from whooley-response-positive-example.
 // Both questions answered 'Ja' → positive depression screen.
 Instance: whooley-observation-positive-example
 InstanceOf: AtPrenudgeObservationWhooley

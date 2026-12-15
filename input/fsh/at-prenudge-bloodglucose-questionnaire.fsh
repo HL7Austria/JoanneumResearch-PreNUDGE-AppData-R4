@@ -2,6 +2,8 @@ Instance: BloodGlucoseQuestionnaire
 InstanceOf: AtPrenudgeQuestionnaire
 Usage: #definition
 
+* version = "0.9.0"
+* insert QHpBloodGlucoseLevel
 * url = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/BloodGlucoseQuestionnaire"
 * name = "BloodGlucoseQuestionnaire"
 * title = "Blutzucker bei der letzten Messung"

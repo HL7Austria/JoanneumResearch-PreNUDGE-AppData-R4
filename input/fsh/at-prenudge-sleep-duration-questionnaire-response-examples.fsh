@@ -4,7 +4,7 @@ Usage: #example
 Title: "Sleep Duration Q - Normal Example"
 Description: "Example of a self-reported normal average sleep duration (7 h per night)."
 
-* questionnaire = Canonical(SleepDurationQuestionnaire)
+* questionnaire = Canonical(SleepDurationQuestionnaire|0.9.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-03-10T08:00:00Z"
@@ -30,7 +30,7 @@ Usage: #example
 Title: "Sleep Duration Q - Short Example"
 Description: "Example of a self-reported short average sleep duration (5.5 h per night)."
 
-* questionnaire = Canonical(SleepDurationQuestionnaire)
+* questionnaire = Canonical(SleepDurationQuestionnaire|0.9.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-03-11T08:00:00Z"

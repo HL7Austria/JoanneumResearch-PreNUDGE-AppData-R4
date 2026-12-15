@@ -36,3 +36,37 @@ Beschreibung: Enthält durch SNOMED International urheberrechtlich geschützte I
 * http://snomed.info/sct#783261004 "Lifetime non-drinker of alcohol"
 * http://snomed.info/sct#783261004 ^designation.use = http://snomed.info/sct#405672008 "Direct questioning"
 * http://snomed.info/sct#783261004 ^designation.value = "Nie oder lediglich einige wenige Schlucke in meinem Leben"
+
+// Precomputed expansion (#84) with the German texts, so form renderers without a terminology server (e.g. LHC Questionnaire Viewer) can show the answers.
+* ^expansion.timestamp = "2026-12-15T00:00:00+01:00"
+* ^expansion.parameter[+].name = "used-codesystem"
+* ^expansion.parameter[=].valueUri = "http://snomed.info/sct"
+* ^expansion.parameter[+].name = "displayLanguage"
+* ^expansion.parameter[=].valueCode = #de-AT
+* ^expansion.contains[+].system = "http://snomed.info/sct"
+* ^expansion.contains[=].code = #69620002
+* ^expansion.contains[=].display = "Täglich oder fast jeden Tag im letzten Jahr"
+* ^expansion.contains[+].system = "http://snomed.info/sct"
+* ^expansion.contains[=].code = #307447001
+* ^expansion.contains[=].display = "An 5 bis 6 Tagen pro Woche"
+* ^expansion.contains[+].system = "http://snomed.info/sct"
+* ^expansion.contains[=].code = #396113003
+* ^expansion.contains[=].display = "An 3 bis 4 Tagen pro Woche"
+* ^expansion.contains[+].system = "http://snomed.info/sct"
+* ^expansion.contains[=].code = #229800002
+* ^expansion.contains[=].display = "An 1 bis 2 Tagen pro Woche"
+* ^expansion.contains[+].system = "http://snomed.info/sct"
+* ^expansion.contains[=].code = #307452006
+* ^expansion.contains[=].display = "An 2 bis 3 Tagen pro Monat"
+* ^expansion.contains[+].system = "http://snomed.info/sct"
+* ^expansion.contains[=].code = #307450003
+* ^expansion.contains[=].display = "Einmal pro Monat"
+* ^expansion.contains[+].system = "http://snomed.info/sct"
+* ^expansion.contains[=].code = #445547001
+* ^expansion.contains[=].display = "Weniger als einmal pro Monat"
+* ^expansion.contains[+].system = "http://snomed.info/sct"
+* ^expansion.contains[=].code = #105542008
+* ^expansion.contains[=].display = "Nicht in den letzten 12 Monaten, da ich keinen Alkohol mehr trinke"
+* ^expansion.contains[+].system = "http://snomed.info/sct"
+* ^expansion.contains[=].code = #783261004
+* ^expansion.contains[=].display = "Nie oder lediglich einige wenige Schlucke in meinem Leben"

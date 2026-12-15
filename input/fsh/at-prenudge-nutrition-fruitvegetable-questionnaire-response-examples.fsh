@@ -6,7 +6,7 @@ Usage: #example
 Title: "Nutrition Fruit & Veg Q - Daily Eater Example"
 Description: "Example response for a daily fruit and vegetable eater: fruit daily (DH1), 3 portions of fruit (DH2), vegetables daily (DH3), 2 portions of vegetables (DH4)."
 
-* questionnaire = Canonical(NutritionFruitVegetableQuestionnaire)
+* questionnaire = Canonical(NutritionFruitVegetableQuestionnaire|0.9.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-06-01T09:00:00Z"
@@ -24,7 +24,7 @@ Description: "Example response for a daily fruit and vegetable eater: fruit dail
 
 * item[+]
   * linkId = "DH2"
-  * text = "DH2: Wie viele Portionen Obst essen Sie pro Tag? Eine Portion entspricht einer Handvoll Obst.\n\nEine Handvoll Obst kann sein:\n- 1 Apfel, 1 Banane, 1 Pfirsich, 2 Zwetschken, 2 Mandarinen, 2 Kiwis, 3 Marillen, 7 Erdbeeren, eine halbe Grapefruit\n- drei große Löffel ungezuckerter Obstsalat\n- bei halben Portionen aufrunden."
+  * text = "DH2: Wie viele Portionen Obst essen Sie an einem typischen Tag? Eine Portion entspricht einer Handvoll Obst.\n\nEine Handvoll Obst kann sein:\n- 1 Apfel, 1 Banane, 1 Pfirsich, 2 Zwetschken, 2 Mandarinen, 2 Kiwis, 3 Marillen, 7 Erdbeeren, eine halbe Grapefruit\n- drei große Löffel ungezuckerter Obstsalat\n- bei halben Portionen aufrunden."
   * answer[+]
     * valueInteger = 3
     * item[+]
@@ -42,7 +42,7 @@ Description: "Example response for a daily fruit and vegetable eater: fruit dail
 
 * item[+]
   * linkId = "DH4"
-  * text = "DH4: Wie viele Portionen Gemüse oder Salat essen Sie pro Tag? Eine Portion entspricht einer Handvoll Gemüse oder Salat.\n\nEine Handvoll Gemüse oder Salat kann sein:\n- 2 Brokkoli-Stämme, 8 Karfiol-Rosen, 4 gehäufte Suppenlöffel Kraut oder Spinat\n- 3 gehäufte Suppenlöffel gedünstetes Gemüse\n- ein mittlerer Paradeiser, ein 5 cm großes Stück Gurke\n- bei halben Portionen aufrunden."
+  * text = "DH4: Wie viele Portionen Gemüse oder Salat essen Sie an einem typischen Tag? Eine Portion entspricht einer Handvoll Gemüse oder Salat.\n\nEine Handvoll Gemüse oder Salat kann sein:\n- 2 Brokkoli-Stämme, 8 Karfiol-Rosen, 4 gehäufte Suppenlöffel Kraut oder Spinat\n- 3 gehäufte Suppenlöffel gedünstetes Gemüse\n- ein mittlerer Paradeiser, ein 5 cm großes Stück Gurke\n- bei halben Portionen aufrunden."
   * answer[+]
     * valueInteger = 2
     * item[+]
@@ -53,9 +53,9 @@ Instance: nutrition-fruitvegetable-response-nondaily-example
 InstanceOf: AtPrenudgeQuestionnaireResponse
 Usage: #example
 Title: "Nutrition Fruit & Veg Q - Non-Daily Eater Example"
-Description: "Example response for a non-daily fruit and vegetable eater: fruit 4–6 times per week (DH1, DH2 not enabled), vegetables 1–3 times per week (DH3, DH4 not enabled)."
+Description: "Example response for a non-daily consumer: 2 fruit portions and 3 vegetable portions reported for a typical day."
 
-* questionnaire = Canonical(NutritionFruitVegetableQuestionnaire)
+* questionnaire = Canonical(NutritionFruitVegetableQuestionnaire|0.9.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-06-02T09:00:00Z"
@@ -72,6 +72,11 @@ Description: "Example response for a non-daily fruit and vegetable eater: fruit 
       * answer[+].valueString = "Esse Obst meistens, aber nicht jeden Tag."
 
 * item[+]
+  * linkId = "DH2"
+  * text = "DH2: Wie viele Portionen Obst essen Sie an einem typischen Tag? Eine Portion entspricht einer Handvoll Obst.\n\nEine Handvoll Obst kann sein:\n- 1 Apfel, 1 Banane, 1 Pfirsich, 2 Zwetschken, 2 Mandarinen, 2 Kiwis, 3 Marillen, 7 Erdbeeren, eine halbe Grapefruit\n- drei große Löffel ungezuckerter Obstsalat\n- bei halben Portionen aufrunden."
+  * answer[+].valueInteger = 2
+
+* item[+]
   * linkId = "DH3"
   * text = "Und nun zum Gemüse, das kann frisch oder gefroren, roh oder gekocht sein. Kartoffeln, Gemüsesäfte oder Gemüsesuppen zählen nicht dazu.\n\nDH3: Wie oft essen Sie Gemüse oder Salat?"
   * answer[+]
@@ -80,13 +85,18 @@ Description: "Example response for a non-daily fruit and vegetable eater: fruit 
       * linkId = "DH3-comment"
       * answer[+].valueString = "Gemüse hauptsächlich am Wochenende."
 
+* item[+]
+  * linkId = "DH4"
+  * text = "DH4: Wie viele Portionen Gemüse oder Salat essen Sie an einem typischen Tag? Eine Portion entspricht einer Handvoll Gemüse oder Salat.\n\nEine Handvoll Gemüse oder Salat kann sein:\n- 2 Brokkoli-Stämme, 8 Karfiol-Rosen, 4 gehäufte Suppenlöffel Kraut oder Spinat\n- 3 gehäufte Suppenlöffel gedünstetes Gemüse\n- ein mittlerer Paradeiser, ein 5 cm großes Stück Gurke\n- bei halben Portionen aufrunden."
+  * answer[+].valueInteger = 3
+
 Instance: nutrition-fruitvegetable-response-metadata-example
 InstanceOf: AtPrenudgeQuestionnaireResponse
 Usage: #example
 Title: "Nutrition Fruit & Veg Q - ATHIS Metadata Answers Example"
 Description: "Example response using 'Weiß nicht' for fruit frequency and 'Keine Angabe' for vegetable frequency."
 
-* questionnaire = Canonical(NutritionFruitVegetableQuestionnaire)
+* questionnaire = Canonical(NutritionFruitVegetableQuestionnaire|0.9.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-06-03T09:00:00Z"

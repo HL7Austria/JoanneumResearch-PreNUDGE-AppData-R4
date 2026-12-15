@@ -12,6 +12,8 @@ activity in leisure time (Q6/PE6: days per week, Q7/PE7: total duration per week
 Q7 is mapped to Observation via PhysicalActivityMinutesQtoO;
 Q4–Q6 are captured only."""
 
+* version = "0.9.0"
+* insert QHpModerateVigorousEnduranceOrientedActivityMinutesWeek
 * url       = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/EhisPaqPhysicalActivityQuestionnaire"
 * name      = "EhisPaqPhysicalActivityQuestionnaire"
 * title     = "EHIS-PAQ/ATHIS: Körperliche Aktivität"
@@ -93,7 +95,7 @@ Q4–Q6 are captured only."""
 * item[+]
   * linkId   = "Q7"
   * type     = #group
-  * required = true
+  // required is set on the hours/minutes sub-items, not on the group (LHC-Forms, #70)
   * text     = "Wie viel Zeit verbringen Sie insgesamt in einer typischen Woche mit Sport, Fitness oder körperlicher Aktivität in der Freizeit?"
   * item[+]
     * linkId   = "Q7-hours"

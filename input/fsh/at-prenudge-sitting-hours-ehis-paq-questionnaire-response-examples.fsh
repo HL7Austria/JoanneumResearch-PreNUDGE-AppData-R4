@@ -17,7 +17,7 @@ Description: "Example QuestionnaireResponse for EhisPaqSittingHoursQuestionnaire
 * identifier[+]
   * system = "https://www.joanneum.at"
   * value  = "qr-sh-2026-06-06-001"
-* questionnaire = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/EhisPaqSittingHoursQuestionnaire"
+* questionnaire = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/EhisPaqSittingHoursQuestionnaire|0.9.0"
 * status        = #completed
 * subject       = Reference(Patient/example)
 * authored      = "2026-06-06T09:00:00+02:00"

@@ -6,7 +6,7 @@ Usage: #example
 Title: "Sleep Quality Q - Satisfied Example"
 Description: "Example of a standalone sleep quality questionnaire response indicating satisfaction with sleep (S4 - Zufrieden)."
 
-* questionnaire = Canonical(SleepQualityQuestionnaire)
+* questionnaire = Canonical(SleepQualityQuestionnaire|0.9.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-03-10T08:00:00Z"
@@ -25,7 +25,7 @@ Usage: #example
 Title: "Sleep Quality Q - Dissatisfied Example"
 Description: "Example of a standalone sleep quality questionnaire response indicating dissatisfaction with sleep (S2 - Unzufrieden)."
 
-* questionnaire = Canonical(SleepQualityQuestionnaire)
+* questionnaire = Canonical(SleepQualityQuestionnaire|0.9.0)
 * status = #completed
 * subject = Reference(Patient/example)
 * authored = "2026-03-11T08:00:00Z"

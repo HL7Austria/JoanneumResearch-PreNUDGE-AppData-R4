@@ -2,6 +2,8 @@ Instance: StepCountQuantityQuestionnaire
 InstanceOf: AtPrenudgeQuestionnaire
 Usage: #definition
 
+* version = "0.9.0"
+* insert QHpWalkingStepsDay
 * url = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/StepCountQuantityQuestionnaire"
 * name = "StepCountQuantityQuestionnaire"
 * title = "Schrittzahl am heutigen Tag"

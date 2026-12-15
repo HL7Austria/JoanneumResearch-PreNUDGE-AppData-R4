@@ -1,0 +1,1 @@
+Categories of the PreNUDGE Health Profile. Profiles and questionnaires refer to them in `useContext` (code `focus`), see [Health Profile categories and indicators](background.html#health-profile-categories-and-indicators) and the [overview on the home page](index.html).

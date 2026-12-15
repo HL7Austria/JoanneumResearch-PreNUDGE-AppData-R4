@@ -37,6 +37,8 @@ minutes 0–60). Mapped to AtPrenudgeObservationSittingHours via
 SittingHoursQuestionnaireResponseToObservation (hours + minutes/60 → valueQuantity
 in h)."""
 
+* version = "0.9.0"
+* insert QHpSittingHoursPerDay
 * url       = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/EhisPaqSittingHoursQuestionnaire"
 * name      = "EhisPaqSittingHoursQuestionnaire"
 * title     = "EHIS-PAQ Q9 / ATHIS PE9: Sitzen und Ruhen"
@@ -57,7 +59,7 @@ in h)."""
 * item[+]
   * linkId   = "Q9"
   * type     = #group
-  * required = true
+  // required is set on the hours/minutes sub-items, not on the group (LHC-Forms, #70)
   * code     = http://loinc.org#87705-0 "Sedentary activity 24 hour"
   * text     = "Wie viel Zeit verbringen Sie insgesamt an einem typischen Tag mit Sitzen oder Ruhen? Die Zeit, die Sie mit Schlafen verbringen, soll ausgeschlossen werden."
   // ── Help / instruction sub-item ──────────────────────────────────────────

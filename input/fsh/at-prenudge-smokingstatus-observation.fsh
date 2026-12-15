@@ -6,6 +6,7 @@ Description: "This FHIR profile is defining the current smoking status observati
 
 // -------------------------------------------------------------------------------------------------------------------
 // from PreNUDGE Observation profile, as multiple inheritance not possible in R4
+* insert HpSmokingStatus
 * identifier 1..
 * identifier ^short = "Business Identifier for observation, at least one is assigned by the data provider"
 * identifier.system 1..
@@ -20,7 +21,7 @@ Description: "This FHIR profile is defining the current smoking status observati
 
 * method 1..
 * method from AtPrenudgeValueSetMethodManualAutomated
-* method ^short = "Manual if derived from a QuestionnaireResponse; Automated only if a plausible automated source is documented"
+* method ^short = "Manual for self-reported values; Automated only if transferred from a device or health platform without manual entry and the device is documented"
 
 * dataAbsentReason MS
 * dataAbsentReason ^short = "Reason why no clinically or analytically meaningful result is available"

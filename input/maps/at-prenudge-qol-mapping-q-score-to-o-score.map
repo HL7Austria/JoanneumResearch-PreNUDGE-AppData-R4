@@ -15,35 +15,31 @@ group WHOQOLBrefQuestionnaireResponseToObservation(source src : QR, target tgt :
   src then SetObservationBase(src, tgt) "Base";
   src -> tgt.meta as meta,
     meta.profile = 'https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-whoqol-bref-score-observation' "SetProfile";
-  src -> tgt.code = cc('http://snomed.info/sct', '405152002', 'Quality of life') "SetCode";
+  src -> tgt.code = cc('http://loinc.org', '98917-8', 'WHO Quality of life-BREF [WHOQOL_BREF]') as code,
+    code.coding = create('Coding') as sct,
+    sct.system = 'http://snomed.info/sct',
+    sct.code = '405152002',
+    sct.display = 'Quality of life satisfaction' "SetCode";
   // EffectiveDateTime from authored
   src.authored as authored -> tgt.effectiveDateTime = create('dateTime') as dt,
     dt.value = authored "SetEffective";
 
-  src.item as generalGroup where linkId = 'general' then {
-    generalGroup.item as scoreItem where linkId = 'general-score'
+  src.item as scoreGroup where (linkId = 'section-5') then {
+    scoreGroup.item as scoreItem where (linkId = 'general-score')
       then MapGeneralScore(scoreItem, tgt) "MapGeneralScore";
-  } "ProcessGeneral";
-
-  src.item as domain1Group where linkId = 'domain1' then {
-    domain1Group.item as scoreItem where linkId = 'domain1-score'
+    scoreGroup.item as scoreItem where (linkId = 'q1-score')
+      then MapQ1Score(scoreItem, tgt) "MapQ1Score";
+    scoreGroup.item as scoreItem where (linkId = 'q2-score')
+      then MapQ2Score(scoreItem, tgt) "MapQ2Score";
+    scoreGroup.item as scoreItem where (linkId = 'domain1-score')
       then MapPhysicalScore(scoreItem, tgt) "MapDomain1Score";
-  } "ProcessDomain1";
-
-  src.item as domain2Group where linkId = 'domain2' then {
-    domain2Group.item as scoreItem where linkId = 'domain2-score'
+    scoreGroup.item as scoreItem where (linkId = 'domain2-score')
       then MapPsychologicalScore(scoreItem, tgt) "MapDomain2Score";
-  } "ProcessDomain2";
-
-  src.item as domain3Group where linkId = 'domain3' then {
-    domain3Group.item as scoreItem where linkId = 'domain3-score'
+    scoreGroup.item as scoreItem where (linkId = 'domain3-score')
       then MapRelationshipsScore(scoreItem, tgt) "MapDomain3Score";
-  } "ProcessDomain3";
-
-  src.item as domain4Group where linkId = 'domain4' then {
-    domain4Group.item as scoreItem where linkId = 'domain4-score'
+    scoreGroup.item as scoreItem where (linkId = 'domain4-score')
       then MapEnvironmentScore(scoreItem, tgt) "MapDomain4Score";
-  } "ProcessDomain4";
+  } "ProcessScores";
 
   // TODO: Comment/Note mapping disabled due to MaLaC-HD limitation
   // See: https://gitlab.com/cdehealth/malac-hd/-/issues/128
@@ -54,6 +50,30 @@ group MapGeneralScore(source src : QR, target tgt : Obs) {
     answer.valueDecimal as val then {
       val.value as numVal -> tgt.component as comp,
         comp.code = cc('http://snomed.info/sct', '60132005', 'Generalized'),
+        comp.value = create('Quantity') as qty,
+        qty.value = numVal, qty.unit = 'score',
+        qty.system = 'http://unitsofmeasure.org', qty.code = '{score}' "SetComponent";
+    } "ExtractValue";
+  } "ProcessAnswer";
+}
+
+group MapQ1Score(source src : QR, target tgt : Obs) {
+  src.answer as answer then {
+    answer.valueDecimal as val then {
+      val.value as numVal -> tgt.component as comp,
+        comp.code = cc('https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/whoqol-bref-score', 'q1-score', 'Q1 overall quality of life (0–100)'),
+        comp.value = create('Quantity') as qty,
+        qty.value = numVal, qty.unit = 'score',
+        qty.system = 'http://unitsofmeasure.org', qty.code = '{score}' "SetComponent";
+    } "ExtractValue";
+  } "ProcessAnswer";
+}
+
+group MapQ2Score(source src : QR, target tgt : Obs) {
+  src.answer as answer then {
+    answer.valueDecimal as val then {
+      val.value as numVal -> tgt.component as comp,
+        comp.code = cc('https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/whoqol-bref-score', 'q2-score', 'Q2 satisfaction with health (0–100)'),
         comp.value = create('Quantity') as qty,
         qty.value = numVal, qty.unit = 'score',
         qty.system = 'http://unitsofmeasure.org', qty.code = '{score}' "SetComponent";

@@ -2,8 +2,9 @@ Profile: AtPrenudgeObservationEducation
 Parent: AtPrenudgeObservation
 Id: at-prenudge-education-observation
 Title: "AT PreNUDGE Observation Highest Completed Education"
-Description: "This FHIR profile defines the person's highest completed education level using the eight ISCED-based PreNUDGE answer categories. It is intended for sociodemographic data collected by a simple questionnaire."
+Description: "This FHIR profile defines the person's highest completed education level using the six ISCED-based PreNUDGE answer groups. It is intended for sociodemographic data collected by a questionnaire."
 
+* insert HpEducationLevelIsced
 * code = http://loinc.org#82589-3 "Highest level of education"
 
 * value[x] 0..1

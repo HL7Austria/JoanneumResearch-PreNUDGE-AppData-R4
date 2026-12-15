@@ -1,0 +1,187 @@
+{
+  "description": "Zuordnung Fragebogen -> StructureMaps fuer den Transform-Service des FHIR-Servers. Erklaerung siehe README.md in diesem Verzeichnis.",
+  "rules": [
+    {
+      "id": "alcohol-use",
+      "match": {
+        "resourceType": "QuestionnaireResponse",
+        "questionnaire": "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/AlcoholUseQuestionnaire"
+      },
+      "maps": [
+        "at-prenudge-alcoholuse-q-mapping-frequency-to-o-drinks-per-day.map"
+      ]
+    },
+    {
+      "id": "bdsst",
+      "match": {
+        "resourceType": "QuestionnaireResponse",
+        "questionnaire": "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/BdsstQuestionnaire"
+      },
+      "maps": [
+        "at-prenudge-bdsst-q-to-o.map"
+      ]
+    },
+    {
+      "id": "blood-glucose",
+      "match": {
+        "resourceType": "QuestionnaireResponse",
+        "questionnaire": "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/BloodGlucoseQuestionnaire"
+      },
+      "maps": [
+        "at-prenudge-bloodglucose-mapping.map"
+      ]
+    },
+    {
+      "id": "bmi",
+      "match": {
+        "resourceType": "QuestionnaireResponse",
+        "questionnaire": "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/BmiQuestionnaire"
+      },
+      "maps": [
+        "at-prenudge-bmi-q-to-o.map"
+      ]
+    },
+    {
+      "id": "education",
+      "match": {
+        "resourceType": "QuestionnaireResponse",
+        "questionnaire": "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/EducationQuestionnaire"
+      },
+      "maps": [
+        "at-prenudge-education-q-to-o.map"
+      ]
+    },
+    {
+      "id": "muscle-strengthening-ehis-paq",
+      "match": {
+        "resourceType": "QuestionnaireResponse",
+        "questionnaire": "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/EhisPaqMuscleStrengtheningQuestionnaire"
+      },
+      "maps": [
+        "at-prenudge-muscle-strengthening-ehis-paq-mapping.map"
+      ]
+    },
+    {
+      "id": "physical-activity-minutes",
+      "match": {
+        "resourceType": "QuestionnaireResponse",
+        "questionnaire": "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/EhisPaqPhysicalActivityQuestionnaire"
+      },
+      "maps": [
+        "at-prenudge-physicalactivitymin-q-mapping-to-o-min-per-week.map"
+      ]
+    },
+    {
+      "id": "sitting-hours",
+      "match": {
+        "resourceType": "QuestionnaireResponse",
+        "questionnaire": "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/EhisPaqSittingHoursQuestionnaire"
+      },
+      "maps": [
+        "at-prenudge-sitting-hours-mapping.map"
+      ]
+    },
+    {
+      "id": "muscle-strengthening-quantity",
+      "match": {
+        "resourceType": "QuestionnaireResponse",
+        "questionnaire": "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/MuscleStrengtheningQuantityQuestionnaire"
+      },
+      "maps": [
+        "at-prenudge-muscle-strengthening-mapping.map"
+      ]
+    },
+    {
+      "id": "nutrition-fruit-vegetable",
+      "match": {
+        "resourceType": "QuestionnaireResponse",
+        "questionnaire": "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/NutritionFruitVegetableQuestionnaire"
+      },
+      "maps": [
+        "at-prenudge-nutrition-fruitportions-mapping.map",
+        "at-prenudge-nutrition-vegetableportions-mapping.map"
+      ]
+    },
+    {
+      "id": "nutrition-sugar-salty",
+      "match": {
+        "resourceType": "QuestionnaireResponse",
+        "questionnaire": "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/NutritionSugarSaltyQuestionnaire"
+      },
+      "maps": [
+        "at-prenudge-nutrition-sugarsalty-mapping.map"
+      ]
+    },
+    {
+      "id": "sleep-duration",
+      "match": {
+        "resourceType": "QuestionnaireResponse",
+        "questionnaire": "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/SleepDurationQuestionnaire"
+      },
+      "maps": [
+        "at-prenudge-sleep-duration-mapping.map"
+      ]
+    },
+    {
+      "id": "sleep-quality",
+      "match": {
+        "resourceType": "QuestionnaireResponse",
+        "questionnaire": "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/SleepQualityQuestionnaire"
+      },
+      "maps": [
+        "at-prenudge-sleep-quality-mapping.map"
+      ]
+    },
+    {
+      "id": "smoking-status",
+      "match": {
+        "resourceType": "QuestionnaireResponse",
+        "questionnaire": "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/SmokingStatusQuestionnaire"
+      },
+      "maps": [
+        "at-prenudge-smoking-q-to-o.map"
+      ]
+    },
+    {
+      "id": "step-count",
+      "match": {
+        "resourceType": "QuestionnaireResponse",
+        "questionnaire": "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/StepCountQuantityQuestionnaire"
+      },
+      "maps": [
+        "at-prenudge-stepcount-mapping.map"
+      ]
+    },
+    {
+      "id": "whoqol-bref",
+      "match": {
+        "resourceType": "QuestionnaireResponse",
+        "questionnaire": "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WhoQolBrefQuestionnaire"
+      },
+      "maps": [
+        "at-prenudge-qol-mapping-q-score-to-o-score.map",
+        "at-prenudge-sleep-quality-mapping-from-whoqol-bref.map"
+      ]
+    },
+    {
+      "id": "whooley",
+      "match": {
+        "resourceType": "QuestionnaireResponse",
+        "questionnaire": "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WhooleyQuestionnaire"
+      },
+      "maps": [
+        "at-prenudge-whooley-q-to-o.map"
+      ]
+    }
+  ],
+  "withoutMap": [
+    {
+      "questionnaire": "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/StepCountEhisPaqQuestionnaire",
+      "reason": "Der EHIS-PAQ-Zweig in at-prenudge-stepcount-mapping.map ist auskommentiert, es gibt keine aktive Map."
+    },
+    {
+      "questionnaire": "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WorkAbilityIndexQuestionnaire",
+      "reason": "Noch keine Map vorhanden."
+    }
+  ]
+}

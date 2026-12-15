@@ -14,7 +14,7 @@ Description: "Example QuestionnaireResponse for EhisPaqMuscleStrengtheningQuesti
 * identifier[+]
   * system = "https://www.joanneum.at"
   * value  = "qr-ms-athis-2026-06-01-001"
-* questionnaire = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/EhisPaqMuscleStrengtheningQuestionnaire"
+* questionnaire = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/EhisPaqMuscleStrengtheningQuestionnaire|0.9.0"
 * status        = #completed
 * subject       = Reference(Patient/example)
 * authored      = "2026-06-01T10:00:00+02:00"
@@ -39,10 +39,28 @@ Description: "Example QuestionnaireResponse using the universal ATHIS answer 'We
 * identifier[+]
   * system = "https://www.joanneum.at"
   * value  = "qr-ms-athis-2026-06-01-unknown"
-* questionnaire = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/EhisPaqMuscleStrengtheningQuestionnaire"
+* questionnaire = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/EhisPaqMuscleStrengtheningQuestionnaire|0.9.0"
 * status        = #completed
 * subject       = Reference(Patient/example)
 * authored      = "2026-06-01T10:05:00+02:00"
 * item[+]
   * linkId = "Q8"
   * answer[+].valueCoding = $athisCS#meta-unknown "Weiß nicht"
+
+Instance:   muscle-strengthening-ehis-paq-response-zero-example
+InstanceOf: at-prenudge-questionnaireresponse
+Usage:      #example
+Title:      "EHIS-PAQ Q8 / ATHIS PE8 Muscle Strengthening Q - Never or Rarely Example"
+Description: "Example QuestionnaireResponse for muscle-strengthening exercise never or less than once a week."
+
+* meta.profile = "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"
+* identifier[+]
+  * system = "https://www.joanneum.at"
+  * value  = "qr-ms-athis-2026-06-01-zero"
+* questionnaire = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/EhisPaqMuscleStrengtheningQuestionnaire|0.9.0"
+* status   = #completed
+* subject  = Reference(Patient/example)
+* authored = "2026-06-01T10:10:00+02:00"
+* item[+]
+  * linkId = "Q8"
+  * answer[+].valueCoding = $athisCS#activity-never-or-rarely "Nie oder seltener als einmal pro Woche"

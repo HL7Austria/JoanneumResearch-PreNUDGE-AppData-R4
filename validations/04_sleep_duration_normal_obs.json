@@ -24,7 +24,7 @@
     "subject": {
         "reference": "Patient/example"
     },
-    "effectiveDateTime": "2026-03-09T00:00:00",
+    "effectiveDateTime": "2026-03-10T08:00:00+00:00",
     "issued": "2026-03-10T08:00:00Z",
     "valueQuantity": {
         "value": 7.0,
