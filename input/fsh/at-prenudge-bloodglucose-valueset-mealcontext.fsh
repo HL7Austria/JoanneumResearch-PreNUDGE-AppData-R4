@@ -18,3 +18,19 @@ Beschreibung: Enthält durch SNOMED International urheberrechtlich geschützte I
 * http://snomed.info/sct#24863003  "Postprandial"
 * http://snomed.info/sct#24863003  ^designation.use = http://snomed.info/sct#405672008 "Direct questioning"
 * http://snomed.info/sct#24863003  ^designation.value = "Nach dem Essen"
+
+// Precomputed expansion (#84) with the German texts, so form renderers without a terminology server (e.g. LHC Questionnaire Viewer) can show the answers.
+* ^expansion.timestamp = "2026-12-15T00:00:00+01:00"
+* ^expansion.parameter[+].name = "used-codesystem"
+* ^expansion.parameter[=].valueUri = "http://snomed.info/sct"
+* ^expansion.parameter[+].name = "displayLanguage"
+* ^expansion.parameter[=].valueCode = #de-AT
+* ^expansion.contains[+].system = "http://snomed.info/sct"
+* ^expansion.contains[=].code = #16985007
+* ^expansion.contains[=].display = "Nüchtern (nach mindestens 8 Stunden ohne Nahrungsaufnahme)"
+* ^expansion.contains[+].system = "http://snomed.info/sct"
+* ^expansion.contains[=].code = #307165006
+* ^expansion.contains[=].display = "Vor dem Essen"
+* ^expansion.contains[+].system = "http://snomed.info/sct"
+* ^expansion.contains[=].code = #24863003
+* ^expansion.contains[=].display = "Nach dem Essen"
