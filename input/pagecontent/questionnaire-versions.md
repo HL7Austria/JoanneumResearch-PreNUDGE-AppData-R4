@@ -55,6 +55,13 @@ IG 0.1.0 had no questionnaire versions. With IG 0.1.1 all questionnaires start a
 - Send only the `QuestionnaireResponse`. The server creates the derived observations (StructureMaps), the app does not send them.
 - The server validates every response when it is stored and rejects an invalid one with an error message (HTTP 422). To test without storing, use `POST [base]/QuestionnaireResponse/$validate` (optional).
 
+#### Profiles, questionnaires and older versions on the server
+
+- **Profiles:** declare a profile in `meta.profile` **without a version** (the plain canonical URL, as in the examples). The server validates against the most recently installed version of the profile. A versioned reference (`url|version`) is not accepted at the moment.
+- **Questionnaires:** send `questionnaire` as `url|version`. Without a version the newest installed questionnaire applies. A response that was valid for an older questionnaire version stays valid when it names that version, as long as the server still has it installed. In a check of the examples of IG 0.1.0, all of them validated against questionnaire version 0.1.0, and the ones whose questionnaire changed (see the table above) failed against 0.9.0.
+- **Installed versions:** the server lists the installed IG versions in `CapabilityStatement.implementationGuide` (`GET [base]/metadata`, no login needed). The PreNUDGE portal shows them on its start page.
+- Switching old versions off and running several IG versions in parallel is under discussion, see [issue 96](https://github.com/HL7Austria/JoanneumResearch-PreNUDGE-AppData-R4/issues/96).
+
 ### History
 
 | Date | Questionnaire | Version | Change |
