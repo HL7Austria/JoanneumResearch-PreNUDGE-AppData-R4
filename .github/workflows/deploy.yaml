@@ -4,11 +4,10 @@ name: PublishIG
 
 # Run on updates to the master
 on:
-  workflow_dispatch:
   push:
-    branches: [ 'ballot_*' ]
+    branches: [ main ]
   pull_request:
-    branches: [ main, develop ]
+    branches: [ main ]
 
 jobs:
   build:
@@ -16,26 +15,26 @@ jobs:
     steps:
 
     - name: Checkout the implementation guide
-      uses: actions/checkout@v4
+      uses: actions/checkout@v2
       with:
         repository: HL7Austria/JoanneumResearch-PreNUDGE-AppData-R4
         path: .
 
     - name: Extract branch name
       run: |
-        if [ "${{ github.event.pull_request.head.ref }}" == "" ]; then
-          echo "branch=$(echo ${GITHUB_REF#refs/heads/})" >> $GITHUB_OUTPUT
+        if ["${{ github.event.pull_request.head.ref }}" == ""]; then
+          echo "##[set-output name=branch;]$(echo ${GITHUB_REF#refs/heads/})"
         else
-          echo "branch=${{ github.event.pull_request.head.ref }}" >> $GITHUB_OUTPUT
+          echo "##[set-output name=branch;]$(echo ${{ github.event.pull_request.head.ref }})"
         fi
       id: extract_branch
 
     - name: Extract last commit date
       shell: bash
-      run: echo "date=$(git log -1 --format="%at" | xargs -I{} date -d @{} +%d.%m.%Y)" >> $GITHUB_OUTPUT
+      run: echo "##[set-output name=date;]$(git log -1 --format="%at" | xargs -I{} date -d @{} +%d.%m.%Y)"
       id: extract_date
 
-    - uses: bluwy/substitute-string-action@v2
+    - uses: bluwy/substitute-string-action@v1
       id: substitute_index
       with:
         _input-file: input/landing_page/_index.yml
@@ -45,7 +44,7 @@ jobs:
         _output-file: input/landing_page/_index.yml
 
     - name: Install NPM
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v2.1.2
       with:
         check-latest: true
 
@@ -71,26 +70,15 @@ jobs:
       run: |
         mkdir input-cache
         mv publisher.jar ./input-cache/publisher.jar
-        java -Djava.awt.headless=true -jar -Dfile.encoding=UTF-8 -Xmx10g -Xms10g ./input-cache/publisher.jar -ig ig.ini -trust-template fhir.base.template
+        java -Djava.awt.headless=true -jar -Dfile.encoding=UTF-8 -Xmx10g -Xms10g ./input-cache/publisher.jar -ig ig.ini
 
     - name: Move index file
       run: |
         mv ./input/landing_page/_index.yml ./output/
 
-    - name: Remove large QA files
-      run: |
-        rm -f ./output/qa-ipreview.html
-
-    - name: Fix Firefox TGZ Mime-Type
-      run: |
-        # Teilt Git mit, dass tgz-Dateien im Zielverzeichnis strikt binär sind
-        echo "*.zip binary" > ./output/.gitattributes
-        echo "*.tgz binary" >> ./output/.gitattributes
-        echo "*.tar binary" >> ./output/.gitattributes
-
     - name: Deploy Implementation Guide
       if: success()
-      uses: peaceiris/actions-gh-pages@v4
+      uses: peaceiris/actions-gh-pages@v3
       with:
         personal_token: ${{ secrets.ROBO_OLIVER }}
         external_repository: HL7Austria/hl7austria.github.io
