@@ -25,8 +25,9 @@ env:
   PAGES_REPO: HL7Austria/hl7austria.github.io
   PAGES_BRANCH: pages
   PREFIX: r4-JoanneumResearch-PreNUDGE-AppData-
-  # Always kept, even if the branch should be missing: these names, and every
-  # ballot preview (folder name after the prefix starts with "ballot").
+  # Always kept, even if the branch should be missing: these names, every
+  # ballot preview (folder name after the prefix starts with "ballot") and every
+  # release (folder name after the prefix is a version like 0.1.1, #95).
   KEEP: "main develop"
 
 jobs:
@@ -60,7 +61,7 @@ jobs:
             stale=()
             while IFS= read -r dir; do
               name="${dir#"$PREFIX"}"
-              if grep -qxF -- "$name" ../branches.txt || [[ " $KEEP " == *" $name "* ]] || [[ "$name" == ballot* ]]; then
+              if grep -qxF -- "$name" ../branches.txt || [[ " $KEEP " == *" $name "* ]] || [[ "$name" == ballot* ]] || [[ "$name" =~ ^[0-9]+\.[0-9]+\.[0-9]+ ]]; then
                 echo "keep    $dir"
               else
                 stale+=("$dir")
