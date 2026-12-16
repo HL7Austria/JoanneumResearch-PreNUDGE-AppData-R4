@@ -26,6 +26,35 @@ Older versions are not kept as separate files in this IG. They remain available 
 
 The build checks that a questionnaire whose content changed has a higher version and that the examples reference the current version (`scripts/questionnaire_versions.py`).
 
+### Changes for data providers (IG 0.1.0 to questionnaires 0.9.0)
+
+IG 0.1.0 had no questionnaire versions. With IG 0.1.1 all questionnaires start at **0.9.0**. This list shows what changed in the questionnaires between the two. Items that do not appear here did not change. It only concerns what an app sends as `QuestionnaireResponse`. The observations that the server derives from it are listed on [Changes](changes.html#mapped-observations-secondary-use).
+
+| Questionnaire | Change |
+|---|---|
+| AlcoholUseQuestionnaire | New required item `alcohol-drinks-per-drinking-day` (choice), asked when the person drinks alcohol (`enableWhen`). New optional comment item `alcohol-quantity-comment`. Text of `alcohol-frequency` now says "in den letzten zwölf Monaten". |
+| BdsstQuestionnaire | **New.** Brief Daily Stressors Screening Tool (10 items, answers 0 to 4). The platform calculates the score, a total sent by the app is ignored. Replaces Pss4Questionnaire and Pss10Questionnaire. |
+| Pss4Questionnaire, Pss10Questionnaire | **Removed**, replaced by BDSST. |
+| WorkSocQuestionnaire | **Removed.** The Work Ability Index is used instead (health profile issue 20). |
+| BmiQuestionnaire | Item `bmi-kg-m2` removed: the server calculates the BMI from height and weight. Texts of `height-cm` and `weight-kg` changed. |
+| EducationQuestionnaire | Six ISCED groups (`isced-1`, `isced-2`, `isced-3`, `isced-4`, `isced-5`, `isced-6-8`). `isced-3a`, `isced-3b` and `isced-3c` are replaced by `isced-3`. Question text changed. |
+| EhisPaqMuscleStrengtheningQuestionnaire | New answer `activity-never-or-rarely` for Q8 ("never or less than once a week"). |
+| EhisPaqPhysicalActivityQuestionnaire, EhisPaqSittingHoursQuestionnaire | `required` removed from the group items Q7 and Q9. |
+| NutritionFruitVegetableQuestionnaire | DH2 and DH4 are asked for every frequency except "never" (`enableWhen` with `enableBehavior = any`). Texts of DH2 and DH4 changed. |
+| NutritionSugarSaltyQuestionnaire | Text of DH6 changed. |
+| SleepQualityQuestionnaire | New display item `recall-period` ("last two weeks"), it has no answer. |
+| WhoQolBrefQuestionnaire | New items `q1-score` and `q2-score` (decimal, 0 to 100). Texts of Q5, Q6, Q9 and Q13 follow the official German version. |
+| WhooleyQuestionnaire | Text of the group item `whooley` changed. |
+| BloodGlucose, MuscleStrengtheningQuantity, SleepDuration, SmokingStatus, StepCountEhisPaq, StepCountQuantity, WorkAbilityIndex | No item changes. |
+
+#### Rules for data providers
+
+- Send `questionnaire` as `url|version`, for example `...Questionnaire/AlcoholUseQuestionnaire|0.9.0`.
+- The `text` of an item must be exactly the text of the questionnaire, otherwise the server rejects the response. If in doubt, leave `text` out.
+- Questions that are required and enabled by `enableWhen` must be answered. Required groups need answers for their required items.
+- Send only the `QuestionnaireResponse`. The server creates the derived observations (StructureMaps), the app does not send them.
+- The server validates every response when it is stored and rejects an invalid one with an error message (HTTP 422). To test without storing, use `POST [base]/QuestionnaireResponse/$validate` (optional).
+
 ### History
 
 | Date | Questionnaire | Version | Change |

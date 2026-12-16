@@ -1,5 +1,23 @@
 This page lists the changes of each release of this IG. Questionnaires have their own versions, see [Questionnaire Versions](questionnaire-versions.html). The issue numbers refer to the [GitHub repository](https://github.com/HL7Austria/JoanneumResearch-PreNUDGE-AppData-R4/issues).
 
+### Mapped observations (secondary use)
+
+For secondary users of the data (for example AIT): these observations, which the server derives from a `QuestionnaireResponse` by StructureMap, changed between IG 0.1.0 and 0.1.1. Data providers do not send them. The rules are in `input/maps/rules.json`.
+
+| Topic | Change of the derived observation |
+|---|---|
+| Alcohol | Estimated average number of drinks per day over the last 12 months, calculated from the frequency and the new answer on drinks per drinking day (LOINC 74013-4). |
+| BMI | Calculated from body height and weight and rounded to one decimal (kg/m2). A value is created only for a height of 50 to 250 cm and a weight of 20 to 300 kg. |
+| Education | Six ISCED groups (`isced-1` ... `isced-6-8`). The former 3a, 3b and 3c are one group `isced-3`. |
+| Quality of life | LOINC panel 98917-8 with the WHO scores for the four domains and for the items Q1 and Q2 (0 to 100). |
+| Sleep quality | Satisfaction with sleep in the last 2 weeks (LOINC 98933-5, answers LA14638-3, LA29496-9, LA31733-1, LA29495-1, LA14642-5) instead of PROMIS sleep quality (LOINC 61987-4). |
+| Stress | BDSST total score (0 to 40, calculated by the server) in the profile `at-prenudge-bdsst-score-observation`. The PSS-4 and PSS-10 observations and the WORK-SoC observation no longer exist. |
+| Physical activity | Minutes of moderate and vigorous activity with LOINC 101689-8 and 101690-6. |
+| Nutrition | Fruit and vegetable portions for every frequency except "never". Answers on fatty, sugary and salty foods and "don't know" / "no answer" are mapped now. |
+| Sleep duration | `effectiveDateTime` is taken from `authored`. |
+
+A questionnaire answer that cannot be mapped (changed `linkId` or answer code) yields an observation with `dataAbsentReason = unknown`.
+
 ### 0.1.1 (2026-12-15)
 
 **Questionnaires and versioning**
