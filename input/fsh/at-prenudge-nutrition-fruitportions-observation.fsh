@@ -19,5 +19,5 @@ Description: "Records self-reported portions of fruit on a typical day, from ite
 
 Invariant: nutrition-fruit-portions-range
 Severity: #error
-Description: "Fruit portions per day must be between 1 and 99."
-Expression: "value.empty() or (value.ofType(Quantity).value >= 1 and value.ofType(Quantity).value <= 99)"
+Description: "Fruit portions per day must be between 0 and 99."
+Expression: "value.empty() or (value.ofType(Quantity).value >= 0 and value.ofType(Quantity).value <= 99)"

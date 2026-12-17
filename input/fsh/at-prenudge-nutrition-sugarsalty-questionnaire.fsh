@@ -4,7 +4,7 @@ Instance: NutritionSugarSaltyQuestionnaire
 InstanceOf: AtPrenudgeQuestionnaire
 Usage: #definition
 
-* version = "0.9.0"
+* version = "0.9.1"
 * insert QHpSugarySaltyFoodsPortionsWeek
 * url = "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/NutritionSugarSaltyQuestionnaire"
 * name = "NutritionSugarSaltyQuestionnaire"
@@ -16,7 +16,8 @@ Usage: #definition
 
 * item[+]
   * linkId = "DH6"
-  * text = "DH6: Wie oft konsumieren Sie fett-, zucker- und salzreiche Lebensmittel, wie Süßigkeiten, Mehlspeisen, Knabbereien und trinken Sie energiereiche Getränke wie Limonaden in einer typischen Woche?\n\nDazu zählen: zuckerhaltige Erfrischungsgetränke (\"Softdrinks\") wie Cola, Fanta, Sprite, Eistee, Energy-Drinks; zuckerhaltige Limonaden; zuckerhaltige Sirup-Getränke.\n\nNicht dazu zählen: Erfrischungsgetränke mit ausschließlich künstlichen Süßstoffen; Diät-, Light- und Zero-Getränke; gezuckerter Tee oder Kaffee."
+  // modified ATHIS DH6 question
+  * text = "Wie oft konsumieren Sie fett-, zucker- und salzreiche Lebensmittel, wie Süßigkeiten, Mehlspeisen, Knabbereien und trinken Sie energiereiche Getränke wie Limonaden in einer typischen Woche?"
   * type = #choice
   * required = true
   * repeats = false
